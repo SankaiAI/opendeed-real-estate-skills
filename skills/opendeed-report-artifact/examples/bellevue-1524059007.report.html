@@ -128,9 +128,12 @@ a:hover { text-decoration-color: var(--accent); }
 .chart .m-subject { stroke: var(--accent); stroke-width: 4; }
 .chart .m-asking { stroke: var(--flag); stroke-width: 3; }
 .chart .m-appraisal, .chart .m-reference { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 6; }
-.chart .lbl-strong { fill: var(--ink); font-weight: 600; }
-.chart .lbl-accent { fill: var(--accent-ink); font-weight: 600; }
-.chart .lbl-flag { fill: var(--flag); font-weight: 600; }
+.chart .lbl-strong, .chart .lbl-accent, .chart .lbl-flag {
+  font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 8px; stroke-linejoin: round;
+}
+.chart .lbl-strong { fill: var(--ink); }
+.chart .lbl-accent { fill: var(--accent-ink); }
+.chart .lbl-flag { fill: var(--flag); }
 .chart .bar-land { fill: var(--ink-3); } .chart .bar-impr { fill: var(--accent); }
 .chart .series { fill: none; stroke: var(--ink-3); stroke-width: 3; }
 .chart .series.hl { stroke: var(--accent); stroke-width: 5; }
@@ -1359,7 +1362,7 @@ a:hover { text-decoration-color: var(--accent); }
     });
     years.forEach(function (y, i) {
       var cx = left + slot * i + slot / 2;
-      if (i % every === 0 || i === years.length - 1) {
+      if ((i % every === 0 && i <= years.length - 1 - every) || i === years.length - 1) {
         svg.appendChild(text(cx, base + 34, String(y.year), { "text-anchor": "middle" }));
       }
       if (typeof y.land !== "number" && typeof y.improvement !== "number") return;
@@ -1489,13 +1492,15 @@ a:hover { text-decoration-color: var(--accent); }
   }
 
   R.price_position = function (s) {
+    var zh = OD.lang === "zh", comma = zh ? "\uff0c" : ", ", stop = zh ? "\u3002" : ".";
     var meta = [];
     if (typeof s.sample_n === "number") {
       meta.push(s.sample_n + " " + OD.t("salesShown") +
-        (typeof s.total_matching === "number" ? ", " + s.total_matching + " " + OD.t("matching") : ""));
+        (typeof s.total_matching === "number" ? comma + s.total_matching + " " + OD.t("matching") : ""));
     }
-    if (s.scope) meta.push(s.scope);
-    return [OD.numberLine(s), meta.length ? h("p", { cls: "sheet-note", text: meta.join(". ") + "." }) : null];
+    if (s.scope) meta.push(s.scope.replace(/[\u3002.]\s*$/, ""));
+    var text = meta.join(zh ? "\u3002" : ". ") + (meta.length ? stop : "");
+    return [OD.numberLine(s), text ? h("p", { cls: "sheet-note", text: text }) : null];
   };
 
   R.appraisal_history = function (s) {

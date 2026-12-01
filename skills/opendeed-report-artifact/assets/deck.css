@@ -120,9 +120,12 @@ a:hover { text-decoration-color: var(--accent); }
 .chart .m-subject { stroke: var(--accent); stroke-width: 4; }
 .chart .m-asking { stroke: var(--flag); stroke-width: 3; }
 .chart .m-appraisal, .chart .m-reference { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 6; }
-.chart .lbl-strong { fill: var(--ink); font-weight: 600; }
-.chart .lbl-accent { fill: var(--accent-ink); font-weight: 600; }
-.chart .lbl-flag { fill: var(--flag); font-weight: 600; }
+.chart .lbl-strong, .chart .lbl-accent, .chart .lbl-flag {
+  font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 8px; stroke-linejoin: round;
+}
+.chart .lbl-strong { fill: var(--ink); }
+.chart .lbl-accent { fill: var(--accent-ink); }
+.chart .lbl-flag { fill: var(--flag); }
 .chart .bar-land { fill: var(--ink-3); } .chart .bar-impr { fill: var(--accent); }
 .chart .series { fill: none; stroke: var(--ink-3); stroke-width: 3; }
 .chart .series.hl { stroke: var(--accent); stroke-width: 5; }

@@ -79,7 +79,7 @@
     });
     years.forEach(function (y, i) {
       var cx = left + slot * i + slot / 2;
-      if (i % every === 0 || i === years.length - 1) {
+      if ((i % every === 0 && i <= years.length - 1 - every) || i === years.length - 1) {
         svg.appendChild(text(cx, base + 34, String(y.year), { "text-anchor": "middle" }));
       }
       if (typeof y.land !== "number" && typeof y.improvement !== "number") return;

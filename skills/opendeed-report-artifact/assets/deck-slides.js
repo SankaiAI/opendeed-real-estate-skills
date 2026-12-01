@@ -75,13 +75,15 @@
   }
 
   R.price_position = function (s) {
+    var zh = OD.lang === "zh", comma = zh ? "\uff0c" : ", ", stop = zh ? "\u3002" : ".";
     var meta = [];
     if (typeof s.sample_n === "number") {
       meta.push(s.sample_n + " " + OD.t("salesShown") +
-        (typeof s.total_matching === "number" ? ", " + s.total_matching + " " + OD.t("matching") : ""));
+        (typeof s.total_matching === "number" ? comma + s.total_matching + " " + OD.t("matching") : ""));
     }
-    if (s.scope) meta.push(s.scope);
-    return [OD.numberLine(s), meta.length ? h("p", { cls: "sheet-note", text: meta.join(". ") + "." }) : null];
+    if (s.scope) meta.push(s.scope.replace(/[\u3002.]\s*$/, ""));
+    var text = meta.join(zh ? "\u3002" : ". ") + (meta.length ? stop : "");
+    return [OD.numberLine(s), text ? h("p", { cls: "sheet-note", text: text }) : null];
   };
 
   R.appraisal_history = function (s) {
