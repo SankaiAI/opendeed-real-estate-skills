@@ -65,6 +65,16 @@ npx skills add SankaiAI/opendeed-real-estate-skills
 - *"Send this OpenDeed report to my WeChat as both a 16:9 PDF and HTML file."*
 - *"Email this Bellevue due-diligence report (PDF + HTML) to my Gmail and CC my partner."*
 
+## Demo: Real Estate Report Delivered Straight to WeChat
+
+> End-to-end walkthrough: `opendeed-property-due-diligence` → `opendeed-report-artifact` (16:9 plat-sheet deck) → `opendeed-wechat-share` (auto-exported PDF + HTML previewed right inside mobile WeChat).
+
+<a href="./assets/wechat-share-demo.mp4">
+  <img src="./assets/wechat-share-demo-poster.jpg" width="260" alt="OpenDeed report PDF & HTML delivered to WeChat ClawBot demo" />
+</a>
+
+- [Watch demo video (`wechat-share-demo.mp4`, 61s, 2.8 MB)](./assets/wechat-share-demo.mp4)
+
 ## Data Integrity, Licensing & Privacy
 
 - **Zero Fake Data**: Missing values are always `null` / `N/A` (never fabricated `0`), medians are never averaged across areas, and `$0` non-arm's-length transfers are explicitly separated from market sales.
