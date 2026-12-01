@@ -42,7 +42,8 @@ npx skills add SankaiAI/opendeed-real-estate-skills
 | [`opendeed-property-due-diligence`](./skills/opendeed-property-due-diligence/SKILL.md) | Audit any King County home by **address, 10-digit parcel PIN, or pasted Zillow / Redfin URL**: 26-year recorded closed deeds (`$0` transfers separated), land vs. building tax appraisals, same-type comparable sales (`sfr` / `townhouse` / `condo` / `multifamily`), and WA OSPI school context. | `get_property_history`, `search_recent_sales`, `get_area_snapshot`, `search_geographies` |
 | [`opendeed-market-comparison`](./skills/opendeed-market-comparison/SKILL.md) | Compare King County cities & ZIP codes (ZCTAs) across **17 public-record metrics**: FHFA House Price Index (1975–2025), WA OSPI public school Math/ELA proficiency, LEHD workplace jobs, Census population/income/rent/vacancy, county building permits, Seattle NIBRS crime, and Sound Transit stops. | `search_geographies`, `list_metrics`, `get_area_snapshot`, `compare_areas`, `get_source_lineage` |
 | [`opendeed-report-artifact`](./skills/opendeed-report-artifact/SKILL.md) | Turn OpenDeed property due-diligence, comps, or market-comparison research into a **single-file, zero-dependency, print-ready HTML report deck** (Claude HTML artifact, local file, static page, or 16:9 PDF) using a plat-sheet design system with built-in data-guardrail & copy validation. | Consumes MCP research payloads (`report.json` → `build_deck.py`) |
-| [`opendeed-wechat-share`](./skills/opendeed-wechat-share/SKILL.md) | Deliver an OpenDeed report (**text summary + auto-exported 16:9 PDF + self-contained HTML**) directly to your dedicated **WeChat ClawBot** chat window via the official WeChat iLink Bot API (first-time QR scan, zero npm deps, works in Claude Code, Codex, Cursor, Antigravity). | Zero-dependency Node.js CLI (`wechat-auth.mjs`, `export-pdf.mjs`, `wechat-send.mjs`) |
+| [`opendeed-wechat-share`](./skills/opendeed-wechat-share/SKILL.md) | Deliver an OpenDeed report (**text summary + auto-exported 16:9 PDF + self-contained HTML**) directly to your dedicated **WeChat ClawBot** chat window via the official WeChat iLink Bot API, with an optional two-way bridge to operate local Claude Code / Codex from phone WeChat. | Zero-dependency Node.js CLI (`wechat-auth.mjs`, `export-pdf.mjs`, `wechat-send.mjs`, `wechat-bridge.mjs`) |
+| [`opendeed-email-share`](./skills/opendeed-email-share/SKILL.md) | Email an OpenDeed report (**clean plain+HTML summary + auto-exported 16:9 PDF + self-contained HTML attachment**) via Gmail, iCloud, Outlook, QQ/163 Mail, Fastmail, custom SMTP, `gog` Gmail OAuth CLI, or Resend (60-second setup, zero `pip install`). | Zero-dependency Python CLI (`email_auth.py`, `export_pdf.py`, `email_send.py`) |
 
 ## Exposed Read-Only MCP Tools (`https://api.opendeed.org/mcp/`)
 
@@ -62,6 +63,7 @@ npx skills add SankaiAI/opendeed-real-estate-skills
 - *"Find the 10 most recent Condo closed sales in Bellevue `98004`, compute median sale price, and compare Bellevue vs. Seattle on FHFA HPI and WA OSPI school proficiency."*
 - *"Turn this due-diligence audit into a shareable HTML report deck I can open as a Claude artifact or export to PDF."*
 - *"Send this OpenDeed report to my WeChat as both a 16:9 PDF and HTML file."*
+- *"Email this Bellevue due-diligence report (PDF + HTML) to my Gmail and CC my partner."*
 
 ## Data Integrity, Licensing & Privacy
 
