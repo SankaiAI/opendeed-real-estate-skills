@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="en" data-theme="cbre-research">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="opendeed-report-artifact">
+<title>Bellevue vs. Seattle — Public-record residential fundamentals, schools, jobs, and 25-year HPI trajectories</title>
+<style>
+/* OpenDeed Institutional Real Estate Report Design System
+   5 flagship themes (knight-wealth, savills-arch, cbre-research, ft-broadsheet, obsidian-exec)
+   plus backward-compatible aliases (plat, diazo, projector). Zero external requests. */
+
+:root, [data-theme="knight-wealth"], [data-theme="plat"] {
+  --cover-bg: #0D2621; --cover-bg-2: #14362F; --cover-ink: #F5F1E8;
+  --cover-muted: #9EB5AD; --cover-rule: rgba(245, 241, 232, 0.16); --cover-accent: #C5A059;
+  --paper: #F6F2EA; --surface: #EDE7DC; --surface-strong: #E4DCCD;
+  --ink: #18201E; --ink-2: #4A5552; --ink-3: #7A8581;
+  --rule: #D6CEBE; --rule-strong: #18201E; --field: #E8E1D4;
+  --accent: #0F4C3A; --accent-ink: #0B3A2C; --accent-soft: rgba(15, 76, 58, 0.11); --accent-2: #B08D57;
+  --flag: #A33B2E; --flag-field: rgba(163, 59, 46, 0.11);
+  --serif: "Iowan Old Style", "Palatino Linotype", "Palatino", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --sans: "Avenir Next", "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "SF Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+}
+
+[data-theme="savills-arch"] {
+  --cover-bg: #191B1E; --cover-bg-2: #23262A; --cover-ink: #F4F1EC;
+  --cover-muted: #A4A29C; --cover-rule: rgba(244, 241, 236, 0.15); --cover-accent: #D6A84E;
+  --paper: #F4F1EC; --surface: #EAE5DD; --surface-strong: #DFD9CE;
+  --ink: #1C1E21; --ink-2: #52555A; --ink-3: #83868C;
+  --rule: #D4CEC3; --rule-strong: #1C1E21; --field: #E7E1D7;
+  --accent: #355E4E; --accent-ink: #27473A; --accent-soft: rgba(53, 94, 78, 0.11); --accent-2: #B85A3A;
+  --flag: #B8422C; --flag-field: rgba(184, 66, 44, 0.11);
+}
+
+[data-theme="cbre-research"], [data-theme="diazo"] {
+  --cover-bg: #003F2D; --cover-bg-2: #00543C; --cover-ink: #F4F8F6;
+  --cover-muted: #9AC2B5; --cover-rule: rgba(244, 248, 246, 0.18); --cover-accent: #4CD09B;
+  --paper: #F7F9F8; --surface: #ECF1EF; --surface-strong: #DFEAE5;
+  --ink: #0F1E1A; --ink-2: #41554E; --ink-3: #6F857D;
+  --rule: #CFDCD6; --rule-strong: #003F2D; --field: #E5EFEA;
+  --accent: #006A4E; --accent-ink: #004E39; --accent-soft: rgba(0, 106, 78, 0.10); --accent-2: #1A6B8F;
+  --flag: #C2412D; --flag-field: rgba(194, 65, 45, 0.10);
+  --serif: "Avenir Next", "SF Pro Display", "Segoe UI Variable Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+[data-theme="ft-broadsheet"] {
+  --cover-bg: #241F1C; --cover-bg-2: #332B27; --cover-ink: #FFF1E5;
+  --cover-muted: #C2B0A2; --cover-rule: rgba(255, 241, 229, 0.16); --cover-accent: #E8927C;
+  --paper: #FFF1E5; --surface: #F6E4D4; --surface-strong: #ECD5C0;
+  --ink: #1A1715; --ink-2: #4F4742; --ink-3: #7E736B;
+  --rule: #D9C4B0; --rule-strong: #1A1715; --field: #F2DFCE;
+  --accent: #0D5C75; --accent-ink: #094458; --accent-soft: rgba(13, 92, 117, 0.11); --accent-2: #990F3D;
+  --flag: #990F3D; --flag-field: rgba(153, 15, 61, 0.10);
+}
+
+[data-theme="obsidian-exec"], [data-theme="projector"] {
+  --cover-bg: #0B0D11; --cover-bg-2: #141820; --cover-ink: #F2EFE9;
+  --cover-muted: #9097A3; --cover-rule: rgba(242, 239, 233, 0.12); --cover-accent: #D4AF6A;
+  --paper: #11141A; --surface: #1A1F28; --surface-strong: #232935;
+  --ink: #F0EDE6; --ink-2: #A6ADBA; --ink-3: #6F7785;
+  --rule: #2A313E; --rule-strong: #D4AF6A; --field: #1E2430;
+  --accent: #D4AF6A; --accent-ink: #E6C88A; --accent-soft: rgba(212, 175, 106, 0.15); --accent-2: #5EB5A6;
+  --flag: #E07A5F; --flag-field: rgba(224, 122, 95, 0.16);
+}
+
+:root { --stage-w: 1920px; --stage-h: 1080px; --pad-x: 104px; --pad-top: 72px; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--paper); color: var(--ink); }
+body { font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+body.mode-scroll { overflow-y: auto; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- stage & frames ---------- */
+.deck { position: relative; width: 100vw; height: 100vh; }
+.frame { position: absolute; inset: 0; display: grid; place-items: center;
+  visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.frame.active { visibility: visible; opacity: 1; pointer-events: auto; }
+.sheet { width: var(--stage-w); height: var(--stage-h); flex: none; position: relative;
+  transform: scale(var(--s, 1)); transform-origin: center center; background: var(--paper);
+  padding: var(--pad-top) var(--pad-x) 0; display: flex; flex-direction: column; overflow: hidden; }
+.mode-scroll .deck { height: auto; }
+.mode-scroll .frame { position: relative; visibility: visible; opacity: 1; pointer-events: auto;
+  height: calc(var(--stage-h) * var(--s)); overflow: hidden; border-bottom: 1px solid var(--rule); }
+.mode-scroll .sheet { transform-origin: top center; position: absolute; top: 0; left: 50%; margin-left: calc(var(--stage-w) / -2); }
+
+/* ---------- dark editorial cover & section divider ---------- */
+.sheet-cover, .sheet-section { background: var(--cover-bg); color: var(--cover-ink); padding-top: 84px; }
+.cover-topo { position: absolute; inset: 0; pointer-events: none; opacity: 0.14; color: var(--cover-ink); }
+.cover-topbar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 24px; border-bottom: 1px solid var(--cover-rule);
+  font: 500 15px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cover-muted); }
+.cover-brand { color: var(--cover-ink); font-weight: 600; display: inline-flex; align-items: center; gap: 12px; }
+.cover-dot { width: 10px; height: 10px; background: var(--cover-accent); display: inline-block; }
+
+.cover { position: relative; z-index: 2; display: grid; grid-template-columns: 1.48fr 0.88fr; gap: 88px;
+  flex: 1; padding: 48px 0 52px; align-items: end; }
+.cover-kicker { font: 500 16px var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cover-accent); margin-bottom: 22px; }
+.cover-title { font-family: var(--serif); font-size: 98px; line-height: 1.0; font-weight: 600;
+  letter-spacing: -0.02em; color: var(--cover-ink); }
+.cover-sub { font-family: var(--serif); font-size: 32px; line-height: 1.32; color: var(--cover-muted);
+  margin-top: 24px; max-width: 920px; }
+.cover-summary { font-size: 23px; line-height: 1.55; margin-top: 40px; max-width: 880px;
+  padding-left: 26px; border-left: 3px solid var(--cover-accent); color: var(--cover-ink); opacity: 0.92; }
+.cover-coords { font: 400 15px var(--mono); color: var(--cover-muted); margin-top: 28px; }
+
+.cover-dossier { background: var(--cover-bg-2); border: 1px solid var(--cover-rule); padding: 36px 40px; }
+.cover-dossier .register-heading { color: var(--cover-accent); border-bottom-color: var(--cover-rule);
+  font: 600 15px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 14px; }
+.cover-dossier .register-row { border-bottom-color: var(--cover-rule); padding: 14px 0; }
+.cover-dossier .register-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.cover-dossier .register-label { color: var(--cover-muted); font-size: 19px; }
+.cover-dossier .register-value { color: var(--cover-ink); font-family: var(--mono); font-size: 22px; font-weight: 500; }
+
+.section-body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+  justify-content: center; max-width: 1320px; }
+.section-num { font: 600 22px var(--mono); letter-spacing: 0.16em; color: var(--cover-accent); margin-bottom: 24px; }
+.section-title { font-family: var(--serif); font-size: 86px; line-height: 1.06; font-weight: 600; color: var(--cover-ink); }
+.section-sub { font-size: 28px; line-height: 1.45; color: var(--cover-muted); margin-top: 28px; max-width: 980px; }
+
+.sheet-cover .titleblock, .sheet-section .titleblock { border-top-color: var(--cover-rule); }
+.sheet-cover .tb-cell, .sheet-section .tb-cell { border-left-color: var(--cover-rule); }
+.sheet-cover .tb-label, .sheet-section .tb-label { color: var(--cover-muted); }
+.sheet-cover .tb-value, .sheet-section .tb-value, .sheet-cover .tb-mark, .sheet-section .tb-mark { color: var(--cover-ink); }
+
+/* ---------- editorial content header & colophon ---------- */
+.sheet-eyebrow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+  font: 500 14px var(--mono); letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); }
+.sheet-eyebrow .sec-ref { color: var(--ink-3); }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 56px;
+  padding-bottom: 24px; border-bottom: 1.5px solid var(--rule-strong); }
+.sheet-title { font-family: var(--serif); font-size: 52px; line-height: 1.1; font-weight: 600;
+  letter-spacing: -0.015em; max-width: 1480px; color: var(--ink); }
+.sheet-body { flex: 1; min-height: 0; padding: 36px 0 28px; display: flex; flex-direction: column; gap: 24px; }
+.sheet-note { font-size: 18px; line-height: 1.45; color: var(--ink-2); max-width: 1560px; }
+.sheet-note.warn { color: var(--flag); background: var(--flag-field); padding: 12px 18px; border-left: 3px solid var(--flag); }
+
+.titleblock { display: grid; grid-template-columns: 240px 1fr 1fr 1.4fr 220px; margin: 0 calc(-1 * var(--pad-x));
+  border-top: 1px solid var(--rule); font-family: var(--mono); height: 78px; flex: none; position: relative; z-index: 2; }
+.tb-cell { padding: 12px 22px; border-left: 1px solid var(--rule); display: flex; flex-direction: column;
+  justify-content: center; gap: 3px; min-width: 0; }
+.tb-cell:first-child { border-left: 0; padding-left: var(--pad-x); }
+.tb-cell:last-child { padding-right: var(--pad-x); }
+.tb-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.tb-value { font-size: 15px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-mark { font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.demo-band { position: absolute; top: 0; left: 0; right: 0; height: 34px; background: var(--flag);
+  color: #FFF; font: 600 15px/34px var(--mono); text-align: center; z-index: 5; letter-spacing: 0.06em; }
+
+/* ---------- finding: asymmetric verdict + high-contrast KPI stack ---------- */
+.verdict-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; flex: 1; align-items: stretch; }
+.verdict-left { display: flex; flex-direction: column; justify-content: center; }
+.statement { font-family: var(--serif); font-size: 50px; line-height: 1.22; font-weight: 500;
+  letter-spacing: -0.01em; color: var(--ink); border-left: 4px solid var(--accent); padding-left: 32px; }
+.ledger { display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+.ledger-item { background: var(--surface); padding: 26px 34px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: minmax(220px, auto) 1fr; gap: 28px; align-items: center; }
+.ledger-item:first-child { background: var(--cover-bg); color: var(--cover-ink); border-top: 3px solid var(--cover-accent); }
+.ledger-item:first-child .ledger-value { color: var(--cover-accent); }
+.ledger-item:first-child .ledger-label { color: var(--cover-ink); }
+.ledger-item:first-child .ledger-detail { color: var(--cover-muted); }
+.ledger-value { font-family: var(--serif); font-size: 62px; line-height: 1.0; font-weight: 600; color: var(--ink); }
+.ledger-label { font-size: 21px; font-weight: 600; color: var(--ink); }
+.ledger-detail { font-size: 17px; color: var(--ink-2); margin-top: 6px; line-height: 1.42; }
+
+/* ---------- facts / register panels ---------- */
+.columns { display: grid; gap: 36px; flex: 1; min-height: 0; align-items: stretch; }
+.columns.c2 { grid-template-columns: 1fr 1fr; }
+.columns.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.columns .register-group { background: var(--surface); padding: 28px 32px; border-top: 2px solid var(--rule-strong); }
+.register-heading { font-family: var(--serif); font-size: 26px; font-weight: 600; padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--rule-strong); color: var(--ink); }
+.register-row { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: baseline;
+  padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.register-row:last-child { border-bottom: 0; }
+.register-label { font-size: 19px; color: var(--ink-2); }
+.register-label small { display: block; font: 400 13.5px var(--mono); color: var(--ink-3); margin-top: 3px; }
+.register-value { font-family: var(--mono); font-size: 22px; font-weight: 600; text-align: right; color: var(--ink); }
+
+/* ---------- broadsheet tables & comparison ---------- */
+.tbl { width: 100%; border-collapse: collapse; font-size: 19px; }
+.tbl th { font: 600 13.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-3); text-align: left; padding: 0 14px 12px; border-bottom: 1.5px solid var(--rule-strong); vertical-align: bottom; }
+.tbl td { padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.tbl th:first-child, .tbl td:first-child { padding-left: 0; }
+.tbl .r { text-align: right; font-family: var(--mono); }
+.tbl tr.hl td { background: var(--accent-soft); font-weight: 600; }
+.tbl tr.hl td:first-child { padding-left: 14px; border-left: 4px solid var(--accent); }
+.tbl tr.flagged td { color: var(--ink-3); }
+.tbl tr.flagged td.flag-cell { color: var(--flag); font-weight: 500; }
+.tbl tfoot td { border-bottom: 0; border-top: 1.5px solid var(--rule-strong); font-weight: 600; background: var(--surface); }
+.tbl.dense { font-size: 17px; } .tbl.dense td { padding: 8px 12px; }
+.na { color: var(--ink-3); font-family: var(--mono); }
+.fn { font-size: .7em; vertical-align: super; color: var(--ink-3); margin-left: 2px; }
+.better { color: var(--accent-ink); font-weight: 700; background: var(--accent-soft); }
+
+/* ---------- charts (SVG inside elevated panel) ---------- */
+.chart-wrap { background: var(--surface); padding: 26px 32px; border-top: 2px solid var(--rule-strong);
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
+.chart { width: 100%; flex: 1; min-height: 0; }
+.chart text { font-family: var(--mono); fill: var(--ink-2); }
+.chart .axis { stroke: var(--rule-strong); stroke-width: 1.5; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .iqr-band { fill: var(--accent-soft); }
+.chart .dot { fill: var(--paper); stroke: var(--ink-2); stroke-width: 2.2; }
+.chart .m-subject { stroke: var(--accent); stroke-width: 3.5; }
+.chart .m-asking { stroke: var(--flag); stroke-width: 3; }
+.chart .m-appraisal, .chart .m-reference { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 5; }
+.chart .badge-subject { fill: var(--accent); }
+.chart .badge-asking { fill: var(--flag); }
+.chart .badge-text { fill: #FFFFFF; font-weight: 600; }
+.chart .lbl-strong, .chart .lbl-accent, .chart .lbl-flag {
+  font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 7px; stroke-linejoin: round; }
+.chart .lbl-strong { fill: var(--ink); }
+.chart .lbl-accent { fill: var(--accent-ink); }
+.chart .lbl-flag { fill: var(--flag); }
+.chart .bar-land { fill: var(--ink-3); opacity: 0.55; }
+.chart .bar-impr { fill: var(--accent); opacity: 0.85; }
+.chart .bar-latest { opacity: 1; }
+.chart .series { fill: none; stroke: var(--ink-3); stroke-width: 2.8; }
+.chart .series.hl { stroke: var(--accent); stroke-width: 4.5; }
+.chart .series-area { fill: var(--accent-soft); }
+.legend { display: flex; gap: 32px; font: 500 16px var(--mono); color: var(--ink-2); }
+.legend i { display: inline-block; width: 22px; height: 11px; margin-right: 9px; vertical-align: middle; }
+
+/* ---------- gaps, prose, sources ---------- */
+.gap-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; }
+.gap-item { background: var(--surface); padding: 24px 28px; border-top: 2px solid var(--accent-2); }
+.gap-what { font-family: var(--serif); font-size: 25px; font-weight: 600; color: var(--ink); }
+.gap-why { font-size: 18px; color: var(--ink-2); margin-top: 8px; line-height: 1.48; }
+.prose { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 64px; flex: 1; align-items: start; }
+.prose p { font-family: var(--serif); font-size: 28px; line-height: 1.55; max-width: 980px; }
+.prose p + p { margin-top: 22px; }
+.aside { background: var(--surface); font-size: 19px; line-height: 1.55; color: var(--ink-2);
+  border-left: 4px solid var(--accent); padding: 26px 30px; }
+.src-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; min-height: 0; }
+.src-item { padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.4; }
+.src-item b { font-weight: 600; } .src-item .meta { font: 400 13.5px var(--mono); color: var(--ink-3); margin-top: 2px; }
+.caveat-list { list-style: none; font-size: 16.5px; line-height: 1.45; color: var(--ink-2); }
+.caveat-list li { padding: 7px 0 7px 20px; position: relative; }
+.caveat-list li::before { content: ""; position: absolute; left: 0; top: 16px; width: 8px; height: 1.5px; background: var(--accent); }
+.lineage { font: 400 13px var(--mono); color: var(--ink-3); word-break: break-all; line-height: 1.5; margin-top: 8px; }
+
+/* ---------- navigation chrome (outside the sheet) ---------- */
+.nav { position: fixed; right: 20px; top: 16px; z-index: 20; font: 500 13px var(--mono); color: var(--ink-3);
+  display: flex; gap: 8px; align-items: center; background: var(--paper); border: 1px solid var(--rule);
+  padding: 5px 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.14); }
+.nav button, .nav select { font: inherit; color: var(--ink-2); background: var(--surface);
+  border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer; }
+.nav button:hover, .nav select:hover { border-color: var(--ink-2); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
+
+/* ---------- PDF / Print ---------- */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { overflow: visible !important; }
+  .nav { display: none !important; }
+  .deck { height: auto !important; }
+  .frame { position: relative !important; visibility: visible !important; opacity: 1 !important;
+    height: 1080px !important; page-break-after: always; break-after: page; border: 0 !important; }
+  .sheet { position: relative !important; left: 0 !important; margin: 0 !important; transform: none !important; }
+}
+
+</style>
+</head>
+<body>
+<main id="deck" class="deck"></main>
+<noscript><p style="padding:40px;font-family:sans-serif">This report needs JavaScript to draw its sheets. The raw data is embedded in this file as JSON.</p></noscript>
+<script type="application/json" id="opendeed-report">
+{
+ "schema": "opendeed.report/v1",
+ "meta": {
+  "kind": "market_comparison",
+  "title": "Bellevue vs. Seattle",
+  "subtitle": "Public-record residential fundamentals, schools, jobs, and 25-year HPI trajectories",
+  "subject_ref": "King County Place & ZCTA Comparison",
+  "as_of": "2026-11-30",
+  "theme": "cbre-research",
+  "lang": "en",
+  "is_demo": false,
+  "links": [
+   {
+    "label": "OpenDeed Interactive Map",
+    "url": "https://opendeed.org/"
+   },
+   {
+    "label": "FHFA House Price Index Datasets",
+    "url": "https://www.fhfa.gov/data/hpi/datasets"
+   }
+  ],
+  "caveats": [
+   "FHFA HPI is a repeat-sales price appreciation index (2000 = 100), not a dollar home value; published at ZCTA and county granularity, never disaggregated to cities.",
+   "City school figures reflect the primary public school district serving that municipality; attendance boundaries do not always match city borders 1:1.",
+   "ACS 5-year values are rolling estimates with margins of error.",
+   "Gross rent yield is a gross median ratio before taxes, insurance, HOA, and vacancy; it is not a cap rate.",
+   "Seattle Police Department (SPD) reported crime metrics cover Seattle jurisdiction only and remain N/A for Bellevue."
+  ]
+ },
+ "sources": [
+  {
+   "id": "acs",
+   "short_name": "U.S. Census Bureau",
+   "name": "American Community Survey (ACS) 5-Year Detailed Tables",
+   "publisher": "U.S. Census Bureau",
+   "landing_url": "https://www.census.gov/programs-surveys/acs/data/data-via-api.html",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "census_popest",
+   "short_name": "U.S. Census Bureau",
+   "name": "Subcounty Resident Population Estimates (2020-2024)",
+   "publisher": "U.S. Census Bureau (Population Estimates Program)",
+   "landing_url": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "county_sales",
+   "short_name": "King County GIS / Department of Assessments",
+   "name": "King County Real Property Parcels, Appraised Values & Sales (Non-PII)",
+   "publisher": "King County GIS / Department of Assessments",
+   "landing_url": "https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/look-up-property-information",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "lodes",
+   "short_name": "U.S. Census Bureau",
+   "name": "LEHD Origin-Destination Employment Statistics (LODES8)",
+   "publisher": "U.S. Census Bureau (LEHD)",
+   "landing_url": "https://lehd.ces.census.gov/data/",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "transit",
+   "short_name": "Sound Transit",
+   "name": "Sound Transit Open Transit Data (GTFS Rail & Regional)",
+   "publisher": "Sound Transit",
+   "landing_url": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "wa_ospi",
+   "short_name": "Washington State OSPI",
+   "name": "Washington State Report Card Assessment Data (Smarter Balanced)",
+   "publisher": "Washington State OSPI",
+   "landing_url": "https://data.wa.gov/education/Report-Card-Assessment-School-Years-2021-22-Throug/9fjj-2374",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "spd",
+   "short_name": "City of Seattle",
+   "name": "SPD Crime Data: 2008-Present",
+   "publisher": "City of Seattle (Seattle Police Department)",
+   "landing_url": "https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "fhfa",
+   "short_name": "Federal Housing Finance Agency",
+   "name": "FHFA House Price Index (County & 5-Digit ZIP)",
+   "publisher": "Federal Housing Finance Agency (FHFA)",
+   "landing_url": "https://www.fhfa.gov/data/hpi/datasets",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "slides": [
+  {
+   "id": "cover",
+   "type": "cover",
+   "summary": "Bellevue leads on household income, public-school proficiency, and post-2002 workplace job growth; Seattle offers deeper urban transit density and a larger housing stock.",
+   "coordinates": "King County, WA (place:5305210 vs. place:5363000)",
+   "facts": [
+    {
+     "label": "Geographies",
+     "value": "Bellevue & Seattle"
+    },
+    {
+     "label": "HPI Benchmark ZCTAs",
+     "value": "98004, 98006, 98109"
+    },
+    {
+     "label": "Verified Datasets",
+     "value": "8 public sources"
+    },
+    {
+     "label": "Privacy Scope",
+     "value": "Aggregate public records only"
+    }
+   ]
+  },
+  {
+   "id": "verdict",
+   "type": "finding",
+   "sources": [
+    "acs",
+    "wa_ospi",
+    "lodes"
+   ],
+   "title": "Bellevue leads on income, school proficiency, and job expansion since 2002",
+   "statement": "Public records split the two cities clearly: higher incomes and district test scores in Bellevue versus larger housing scale and transit reach in Seattle.",
+   "points": [
+    {
+     "value": {
+      "v": 165576.0,
+      "fmt": "usd",
+      "lineage_id": "f9a8be95-21fb-4075-aaf4-30e4ec4b2e61"
+     },
+     "label": "Bellevue median household income",
+     "detail": "Compared with $123,860 in Seattle (Census ACS 5-year estimate)"
+    },
+    {
+     "value": {
+      "v": 69.61,
+      "fmt": "pct",
+      "lineage_id": "12af26e2-9676-40eb-a77a-fc1d7642a1a2"
+     },
+     "label": "Bellevue public math proficiency",
+     "detail": "Compared with 60.2% in Seattle public schools (WA OSPI)"
+    },
+    {
+     "value": {
+      "v": 156.7,
+      "fmt": "index"
+     },
+     "label": "Bellevue workplace jobs index (2002 = 100)",
+     "detail": "2024 LEHD workplace jobs vs. 136.2 in Seattle"
+    }
+   ]
+  },
+  {
+   "id": "matrix",
+   "type": "comparison",
+   "sources": [
+    "acs",
+    "wa_ospi",
+    "lodes",
+    "census_popest",
+    "transit",
+    "spd"
+   ],
+   "title": "Side-by-side fundamentals across income, schools, rents, jobs, and safety coverage",
+   "areas": [
+    "Bellevue",
+    "Seattle"
+   ],
+   "metric_label": "Verified public-record metric",
+   "metrics": [
+    {
+     "label": "Median sale price",
+     "period": "King County Assessor",
+     "fmt": "usd",
+     "values": [
+      {
+       "v": 1280000.0,
+       "lineage_id": "5849428d-b49c-4960-bc75-fa623df4e9bc"
+      },
+      {
+       "v": 875000.0,
+       "lineage_id": "6de02f21-47ff-4a56-b273-2fc5aac945b0"
+      }
+     ]
+    },
+    {
+     "label": "Median household income",
+     "period": "ACS 5-yr",
+     "fmt": "usd",
+     "better": "higher",
+     "values": [
+      {
+       "v": 165576.0,
+       "lineage_id": "f9a8be95-21fb-4075-aaf4-30e4ec4b2e61"
+      },
+      {
+       "v": 123860.0,
+       "lineage_id": "03844177-7c89-43da-a938-15ad6178ea12"
+      }
+     ]
+    },
+    {
+     "label": "Public math proficiency",
+     "period": "WA OSPI",
+     "fmt": "pct",
+     "better": "higher",
+     "values": [
+      {
+       "v": 69.61,
+       "lineage_id": "12af26e2-9676-40eb-a77a-fc1d7642a1a2"
+      },
+      {
+       "v": 60.24,
+       "lineage_id": "94762350-d29d-4fa3-b0d4-df2f80660d5d"
+      }
+     ]
+    },
+    {
+     "label": "Public ELA proficiency",
+     "period": "WA OSPI",
+     "fmt": "pct",
+     "better": "higher",
+     "values": [
+      {
+       "v": 73.43,
+       "lineage_id": "8c956c8b-0dcd-4d04-8156-a51fb480eb24"
+      },
+      {
+       "v": 68.13,
+       "lineage_id": "28762e08-4e2a-4224-87f9-cdb8d22fcfde"
+      }
+     ]
+    },
+    {
+     "label": "Median gross rent (monthly)",
+     "period": "ACS 5-yr",
+     "fmt": "usd",
+     "values": [
+      {
+       "v": 2572.0,
+       "lineage_id": "3d30e936-f6a0-485f-b836-798e3aa9e044"
+      },
+      {
+       "v": 2030.0,
+       "lineage_id": "6f99631c-4ff4-4920-a5e1-72c59e4a1b04"
+      }
+     ]
+    },
+    {
+     "label": "Housing vacancy rate",
+     "period": "ACS 5-yr",
+     "fmt": "pct",
+     "better": "lower",
+     "values": [
+      {
+       "v": 6.1253,
+       "lineage_id": "c924bf50-7dd3-40ec-a25f-2cc439d78104"
+      },
+      {
+       "v": 7.7305,
+       "lineage_id": "1b560a22-8425-4b39-9af5-fd8d0fe2a8f0"
+      }
+     ]
+    },
+    {
+     "label": "Workplace jobs (LEHD)",
+     "period": "2024",
+     "fmt": "int",
+     "values": [
+      {
+       "v": 159641.0,
+       "lineage_id": "c49241dd-d764-431f-b56a-3047943a4f02"
+      },
+      {
+       "v": 644339.0,
+       "lineage_id": "64918a88-d49e-4fe3-ba8c-34b397464d33"
+      }
+     ]
+    },
+    {
+     "label": "Population estimate",
+     "period": "Census PEP",
+     "fmt": "int",
+     "values": [
+      {
+       "v": 154377.0,
+       "lineage_id": "a1c155f4-3b39-497d-8576-e861c6d52083"
+      },
+      {
+       "v": 780995.0,
+       "lineage_id": "d19ab182-75eb-42e3-b52a-867baea34abc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hpi-trend",
+   "type": "trend",
+   "sources": [
+    "fhfa"
+   ],
+   "title": "South Bellevue ZCTA 98006 reached 423.6 on the FHFA repeat-sales index in 2025",
+   "normalization": "raw",
+   "unit_label": "FHFA annual repeat-sales House Price Index (base year 2000 = 100; index points, not dollars). ZCTA 98004 2025 is suppressed by FHFA.",
+   "value_fmt": "index",
+   "highlight": "ZCTA 98006",
+   "series": [
+    {
+     "name": "ZCTA 98004",
+     "points": [
+      [
+       "2000-01-01",
+       100.0
+      ],
+      [
+       "2001-01-01",
+       111.24
+      ],
+      [
+       "2002-01-01",
+       114.17
+      ],
+      [
+       "2003-01-01",
+       120.06
+      ],
+      [
+       "2004-01-01",
+       130.67
+      ],
+      [
+       "2005-01-01",
+       157.6
+      ],
+      [
+       "2006-01-01",
+       193.81
+      ],
+      [
+       "2007-01-01",
+       232.28
+      ],
+      [
+       "2008-01-01",
+       230.47
+      ],
+      [
+       "2009-01-01",
+       191.5
+      ],
+      [
+       "2010-01-01",
+       179.33
+      ],
+      [
+       "2011-01-01",
+       172.91
+      ],
+      [
+       "2012-01-01",
+       178.33
+      ],
+      [
+       "2013-01-01",
+       194.57
+      ],
+      [
+       "2014-01-01",
+       229.71
+      ],
+      [
+       "2015-01-01",
+       248.7
+      ],
+      [
+       "2016-01-01",
+       281.56
+      ],
+      [
+       "2017-01-01",
+       317.13
+      ],
+      [
+       "2018-01-01",
+       338.52
+      ],
+      [
+       "2019-01-01",
+       311.72
+      ],
+      [
+       "2020-01-01",
+       323.46
+      ],
+      [
+       "2021-01-01",
+       283.79
+      ],
+      [
+       "2022-01-01",
+       null
+      ],
+      [
+       "2023-01-01",
+       null
+      ],
+      [
+       "2024-01-01",
+       null
+      ],
+      [
+       "2025-01-01",
+       null
+      ]
+     ]
+    },
+    {
+     "name": "ZCTA 98006",
+     "points": [
+      [
+       "2000-01-01",
+       100.0
+      ],
+      [
+       "2001-01-01",
+       105.34
+      ],
+      [
+       "2002-01-01",
+       109.45
+      ],
+      [
+       "2003-01-01",
+       111.98
+      ],
+      [
+       "2004-01-01",
+       121.21
+      ],
+      [
+       "2005-01-01",
+       145.2
+      ],
+      [
+       "2006-01-01",
+       171.99
+      ],
+      [
+       "2007-01-01",
+       187.63
+      ],
+      [
+       "2008-01-01",
+       183.42
+      ],
+      [
+       "2009-01-01",
+       161.73
+      ],
+      [
+       "2010-01-01",
+       151.66
+      ],
+      [
+       "2011-01-01",
+       147.54
+      ],
+      [
+       "2012-01-01",
+       149.2
+      ],
+      [
+       "2013-01-01",
+       161.52
+      ],
+      [
+       "2014-01-01",
+       183.15
+      ],
+      [
+       "2015-01-01",
+       197.13
+      ],
+      [
+       "2016-01-01",
+       225.34
+      ],
+      [
+       "2017-01-01",
+       261.39
+      ],
+      [
+       "2018-01-01",
+       281.2
+      ],
+      [
+       "2019-01-01",
+       278.18
+      ],
+      [
+       "2020-01-01",
+       280.0
+      ],
+      [
+       "2021-01-01",
+       304.32
+      ],
+      [
+       "2022-01-01",
+       374.7
+      ],
+      [
+       "2023-01-01",
+       419.22
+      ],
+      [
+       "2024-01-01",
+       420.57
+      ],
+      [
+       "2025-01-01",
+       423.63
+      ]
+     ]
+    },
+    {
+     "name": "ZCTA 98109",
+     "points": [
+      [
+       "2000-01-01",
+       100.0
+      ],
+      [
+       "2001-01-01",
+       108.87
+      ],
+      [
+       "2002-01-01",
+       113.06
+      ],
+      [
+       "2003-01-01",
+       119.6
+      ],
+      [
+       "2004-01-01",
+       128.35
+      ],
+      [
+       "2005-01-01",
+       152.55
+      ],
+      [
+       "2006-01-01",
+       169.52
+      ],
+      [
+       "2007-01-01",
+       188.45
+      ],
+      [
+       "2008-01-01",
+       190.35
+      ],
+      [
+       "2009-01-01",
+       171.63
+      ],
+      [
+       "2010-01-01",
+       164.1
+      ],
+      [
+       "2011-01-01",
+       161.34
+      ],
+      [
+       "2012-01-01",
+       160.87
+      ],
+      [
+       "2013-01-01",
+       169.44
+      ],
+      [
+       "2014-01-01",
+       185.97
+      ],
+      [
+       "2015-01-01",
+       199.61
+      ],
+      [
+       "2016-01-01",
+       239.25
+      ],
+      [
+       "2017-01-01",
+       255.16
+      ],
+      [
+       "2018-01-01",
+       284.39
+      ],
+      [
+       "2019-01-01",
+       266.89
+      ],
+      [
+       "2020-01-01",
+       273.41
+      ],
+      [
+       "2021-01-01",
+       276.64
+      ],
+      [
+       "2022-01-01",
+       321.07
+      ],
+      [
+       "2023-01-01",
+       299.49
+      ],
+      [
+       "2024-01-01",
+       286.33
+      ],
+      [
+       "2025-01-01",
+       312.84
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jobs-trend",
+   "type": "trend",
+   "sources": [
+    "lodes"
+   ],
+   "title": "Bellevue workplace jobs grew 56.7% from 2002 to 2024 versus 36.2% in Seattle",
+   "normalization": "base_100",
+   "unit_label": "LEHD LODES8 workplace jobs indexed to 2002 = 100 (Bellevue: 101,880 to 159,641; Seattle: 472,920 to 644,339).",
+   "value_fmt": "index",
+   "highlight": "Bellevue",
+   "series": [
+    {
+     "name": "Bellevue",
+     "points": [
+      [
+       "2002-01-01",
+       100.0
+      ],
+      [
+       "2003-01-01",
+       100.1
+      ],
+      [
+       "2004-01-01",
+       103.8
+      ],
+      [
+       "2005-01-01",
+       105.4
+      ],
+      [
+       "2006-01-01",
+       111.9
+      ],
+      [
+       "2007-01-01",
+       120.9
+      ],
+      [
+       "2008-01-01",
+       124.4
+      ],
+      [
+       "2009-01-01",
+       116.3
+      ],
+      [
+       "2010-01-01",
+       113.3
+      ],
+      [
+       "2011-01-01",
+       122.7
+      ],
+      [
+       "2012-01-01",
+       122.6
+      ],
+      [
+       "2013-01-01",
+       127.3
+      ],
+      [
+       "2014-01-01",
+       130.7
+      ],
+      [
+       "2015-01-01",
+       143.2
+      ],
+      [
+       "2016-01-01",
+       149.4
+      ],
+      [
+       "2017-01-01",
+       150.3
+      ],
+      [
+       "2018-01-01",
+       154.1
+      ],
+      [
+       "2019-01-01",
+       155.3
+      ],
+      [
+       "2020-01-01",
+       147.3
+      ],
+      [
+       "2021-01-01",
+       150.2
+      ],
+      [
+       "2022-01-01",
+       152.2
+      ],
+      [
+       "2023-01-01",
+       155.2
+      ],
+      [
+       "2024-01-01",
+       156.7
+      ]
+     ]
+    },
+    {
+     "name": "Seattle",
+     "points": [
+      [
+       "2002-01-01",
+       100.0
+      ],
+      [
+       "2003-01-01",
+       98.9
+      ],
+      [
+       "2004-01-01",
+       97.4
+      ],
+      [
+       "2005-01-01",
+       96.4
+      ],
+      [
+       "2006-01-01",
+       98.7
+      ],
+      [
+       "2007-01-01",
+       102.3
+      ],
+      [
+       "2008-01-01",
+       106.6
+      ],
+      [
+       "2009-01-01",
+       104.6
+      ],
+      [
+       "2010-01-01",
+       106.4
+      ],
+      [
+       "2011-01-01",
+       107.5
+      ],
+      [
+       "2012-01-01",
+       108.1
+      ],
+      [
+       "2013-01-01",
+       111.0
+      ],
+      [
+       "2014-01-01",
+       115.1
+      ],
+      [
+       "2015-01-01",
+       115.0
+      ],
+      [
+       "2016-01-01",
+       120.8
+      ],
+      [
+       "2017-01-01",
+       125.7
+      ],
+      [
+       "2018-01-01",
+       130.6
+      ],
+      [
+       "2019-01-01",
+       123.2
+      ],
+      [
+       "2020-01-01",
+       130.2
+      ],
+      [
+       "2021-01-01",
+       127.4
+      ],
+      [
+       "2022-01-01",
+       136.2
+      ],
+      [
+       "2023-01-01",
+       138.9
+      ],
+      [
+       "2024-01-01",
+       136.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gaps",
+   "type": "gaps",
+   "title": "What aggregate city public records cannot decide for a buyer",
+   "items": [
+    {
+     "what": "Parcel-level school feeder boundaries",
+     "why": "District averages do not guarantee assignment to a specific elementary or high school; verify parcel boundaries with the district."
+    },
+    {
+     "what": "Micro-neighborhood & street quality",
+     "why": "City and ZCTA medians blend quiet cul-de-sacs with arterial corridors, water views, and HOA-governed subdivisions."
+    },
+    {
+     "what": "Active listing inventory & concessions",
+     "why": "Commercial MLS listing feeds are excluded from the public MCP server; pair this briefing with on-market tour notes."
+    },
+    {
+     "what": "Cross-city crime comparability",
+     "why": "Seattle Police Department incident tables cover Seattle only; Bellevue crime requires separate municipal records."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* deck-format.js: DOM builder, number/date formatting, i18n. Pure helpers, no data access. */
+(function (OD) {
+  "use strict";
+
+  /** Create an element. Text is always set via textContent (never innerHTML). */
+  OD.h = function h(tag, attrs, children) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (attrs[k] === null || attrs[k] === undefined || attrs[k] === false) return;
+      if (k === "text") el.textContent = attrs[k];
+      else if (k === "cls") el.className = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    });
+    [].concat(children || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return el;
+  };
+
+  OD.svg = function svg(tag, attrs, text) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+
+  var STR = {
+    en: { sheet: "Sheet", of: "of", subject: "Subject", asOf: "Data as of", source: "Source",
+      na: "N/A", median: "Median", sources: "Sources and verification", caveats: "Caveats",
+      lineage: "Lineage IDs", verify: "Verify directly", land: "Land", impr: "Improvements",
+      prev: "Previous", next: "Next", read: "Reading view", present: "Sheet view",
+      license: "License", retrieved: "Retrieved", demo: "Demo data, not for decisions",
+      salesShown: "sales shown", matching: "matching", none: "None reported" },
+    zh: { sheet: "图纸", of: "/", subject: "研究对象", asOf: "数据截至", source: "来源",
+      na: "N/A", median: "中位数", sources: "数据来源与核验", caveats: "统计说明",
+      lineage: "数据血缘 ID", verify: "直接核验", land: "土地", impr: "建筑",
+      prev: "上一页", next: "下一页", read: "阅读视图", present: "翻页视图",
+      license: "许可", retrieved: "获取时间", demo: "演示数据，不可用于决策",
+      salesShown: "笔成交", matching: "笔符合条件", none: "无" }
+  };
+  OD.lang = "en";
+  OD.t = function (key) { return (STR[OD.lang] || STR.en)[key] || STR.en[key] || key; };
+
+  function locale() { return OD.lang === "zh" ? "zh-CN" : "en-US"; }
+  function fixed(n, d) {
+    return n.toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function signed(n, d, suffix) { return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + fixed(Math.abs(n), d) + suffix; }
+  function compactUsd(n) {
+    var a = Math.abs(n);
+    if (a >= 1e9) return "$" + fixed(n / 1e9, 2) + "B";
+    if (a >= 1e6) return "$" + fixed(n / 1e6, 2) + "M";
+    if (a >= 1e3) return "$" + fixed(n / 1e3, 0) + "K";
+    return "$" + fixed(n, 0);
+  }
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function date(iso) {
+    var p = String(iso).slice(0, 10).split("-");
+    if (p.length < 3) return String(iso);
+    if (OD.lang === "zh") return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+    return MONTHS[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0];
+  }
+
+  var FMT = {
+    usd: function (n) { return "$" + fixed(n, 0); },
+    usd_compact: compactUsd,
+    usd_sqft: function (n) { return "$" + fixed(n, 0); },
+    pct: function (n) { return fixed(n, 1) + "%"; },
+    pct_change: function (n) { return signed(n, 1, "%"); },
+    pp: function (n) { return signed(n, 1, " pp"); },
+    int: function (n) { return fixed(n, 0); },
+    dec1: function (n) { return fixed(n, 1); },
+    ratio: function (n) { return fixed(n, 2) + "\u00d7"; },
+    index: function (n) { return fixed(n, 1); },
+    year: function (n) { return String(n); },
+    date: date,
+    text: function (s) { return String(s); }
+  };
+  OD.formats = Object.keys(FMT);
+  OD.fmtDate = date;
+
+  /** Normalise a cell into {v, fmt, na, lineage}. */
+  OD.cell = function (raw, fmt) {
+    if (raw !== null && typeof raw === "object" && !Array.isArray(raw)) {
+      return { v: raw.v, fmt: raw.fmt || fmt || "text", na: raw.na, lineage: raw.lineage_id };
+    }
+    return { v: raw, fmt: fmt || (typeof raw === "number" ? "int" : "text"), na: null, lineage: null };
+  };
+
+  /** Format a value; null renders as N/A with a footnote collected on ctx. */
+  OD.value = function (raw, fmt, ctx) {
+    var c = OD.cell(raw, fmt);
+    if (c.lineage && ctx) ctx.lineage.push(c.lineage);
+    if (c.v === null || c.v === undefined || c.v === "") {
+      var span = OD.h("span", { cls: "na", text: OD.t("na") });
+      if (c.na && ctx) {
+        var n = ctx.footnote(c.na);
+        span.appendChild(OD.h("span", { cls: "fn", text: String(n) }));
+      }
+      return span;
+    }
+    var f = FMT[c.fmt] || FMT.text;
+    return OD.h("span", { cls: c.fmt === "text" ? null : "num", text: f(c.v) });
+  };
+
+  OD.fmt = function (v, fmt) { return (FMT[fmt] || FMT.text)(v); };
+})(window.OD = window.OD || {});
+
+/* deck-charts.js: pure SVG chart builders. Charts only plot values given in the report;
+   they never interpolate, smooth, or compute statistics beyond visual quartile banding. */
+(function (OD) {
+  "use strict";
+  var S = OD.svg;
+  var W = 1640;
+
+  function niceTicks(lo, hi, count) {
+    var span = hi - lo || Math.abs(hi) || 1;
+    var raw = span / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; })
+      .find(function (s) { return span / s <= count; }) || 10 * mag;
+    var start = Math.floor(lo / step) * step, end = Math.ceil(hi / step) * step;
+    var out = [];
+    for (var t = start; t <= end + step * 1e-9; t += step) out.push(+t.toFixed(10));
+    return out;
+  }
+  function scale(d0, d1, r0, r1) {
+    return function (v) { return d1 === d0 ? (r0 + r1) / 2 : r0 + (v - d0) / (d1 - d0) * (r1 - r0); };
+  }
+  function root(h) { return S("svg", { viewBox: "0 0 " + W + " " + h, class: "chart", preserveAspectRatio: "xMidYMid meet", role: "img" }); }
+  function text(x, y, str, attrs) {
+    var a = Object.assign({ x: x, y: y, "font-size": 17 }, attrs || {});
+    return S("text", a, str);
+  }
+
+  /** Dot strip of comparable sales with Q1-Q3 band & labelled reference markers. */
+  OD.numberLine = function (spec) {
+    var H = 520, axisY = 390, left = 48, right = W - 48, fmt = spec.axis_fmt || "usd";
+    var comps = (spec.comps || []).filter(function (c) { return typeof c.v === "number"; });
+    var marks = (spec.markers || []).filter(function (m) { return typeof m.v === "number"; });
+    var all = comps.map(function (c) { return c.v; }).concat(marks.map(function (m) { return m.v; }));
+    if (spec.median && typeof spec.median.v === "number") all.push(spec.median.v);
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.06 || hi * 0.05;
+    var ticks = niceTicks(lo - pad, hi + pad, 6), x = scale(ticks[0], ticks[ticks.length - 1], left, right);
+    var svg = root(H);
+
+    // Vertical gridlines
+    ticks.forEach(function (t) {
+      svg.appendChild(S("line", { x1: x(t), x2: x(t), y1: 110, y2: axisY, class: "grid" }));
+      svg.appendChild(text(x(t), axisY + 34, OD.fmt(t, fmt === "usd" ? "usd_compact" : fmt), { "text-anchor": "middle" }));
+    });
+
+    // Subtle Q1-Q3 band when enough comps exist
+    var sortedVals = comps.map(function (c) { return c.v; }).sort(function (a, b) { return a - b; });
+    if (sortedVals.length >= 4) {
+      var q1 = sortedVals[Math.floor(sortedVals.length * 0.25)];
+      var q3 = sortedVals[Math.floor(sortedVals.length * 0.75)];
+      svg.appendChild(S("rect", { x: x(q1), y: 170, width: Math.max(4, x(q3) - x(q1)), height: axisY - 170, class: "iqr-band", rx: 3 }));
+    }
+
+    svg.appendChild(S("line", { x1: left, x2: right, y1: axisY, y2: axisY, class: "axis" }));
+
+    var rows = [];
+    comps.slice().sort(function (a, b) { return a.v - b.v; }).forEach(function (c) {
+      var cx = x(c.v), r = 0;
+      while (rows[r] !== undefined && cx - rows[r] < 28) r++;
+      rows[r] = cx;
+      var dot = S("circle", { cx: cx, cy: axisY - 26 - r * 28, r: 10.5, class: "dot" });
+      dot.appendChild(S("title", {}, (c.label ? c.label + ": " : "") + OD.fmt(c.v, fmt)));
+      svg.appendChild(dot);
+    });
+
+    if (spec.median && typeof spec.median.v === "number") {
+      var mx = x(spec.median.v);
+      var mAnchor = mx > W * 0.78 ? "end" : mx < W * 0.22 ? "start" : "middle";
+      svg.appendChild(S("line", { x1: mx, x2: mx, y1: 170, y2: axisY + 54, class: "m-reference" }));
+      svg.appendChild(text(mx, axisY + 84, (spec.median.label || OD.t("median")) + "  " + OD.fmt(spec.median.v, fmt),
+        { "text-anchor": mAnchor, class: "lbl-strong", "font-size": 19 }));
+    }
+
+    marks.sort(function (a, b) { return a.v - b.v; }).forEach(function (m, i) {
+      var mx = x(m.v), ly = 44 + (i % 3) * 54, kind = m.kind || "reference";
+      var anchor = mx > W * 0.8 ? "end" : mx < W * 0.2 ? "start" : "middle";
+      svg.appendChild(S("line", { x1: mx, x2: mx, y1: ly + 18, y2: axisY, class: "m-" + kind }));
+      if (kind === "subject" || kind === "asking") {
+        var labelStr = m.label + "  " + OD.fmt(m.v, fmt);
+        var bw = Math.max(180, labelStr.length * 11.5 + 32);
+        var bx = anchor === "end" ? mx - bw : anchor === "start" ? mx : mx - bw / 2;
+        svg.appendChild(S("rect", { x: bx, y: ly - 22, width: bw, height: 36, rx: 4, class: "badge-" + kind }));
+        svg.appendChild(text(bx + bw / 2, ly + 2, labelStr, { "text-anchor": "middle", class: "badge-text", "font-size": 17 }));
+      } else {
+        svg.appendChild(text(mx, ly, m.label + "  " + OD.fmt(m.v, fmt), { "text-anchor": anchor, class: "lbl-strong", "font-size": 19 }));
+      }
+    });
+    return svg;
+  };
+
+  /** Stacked land + improvement bars per tax year. Missing years leave an empty slot. */
+  OD.stackedBars = function (years) {
+    var H = 560, top = 46, base = 492, left = 104, right = W - 18;
+    var totals = years.map(function (y) { return (y.land || 0) + (y.improvement || 0); });
+    var ticks = niceTicks(0, Math.max.apply(null, totals.concat([1])), 5);
+    var yS = scale(0, ticks[ticks.length - 1], base, top);
+    var slot = (right - left) / years.length, bw = Math.max(6, slot * 0.62);
+    var svg = root(H), every = Math.ceil(years.length / 14);
+    ticks.forEach(function (t) {
+      svg.appendChild(S("line", { x1: left, x2: right, y1: yS(t), y2: yS(t), class: t === 0 ? "axis" : "grid" }));
+      svg.appendChild(text(left - 14, yS(t) + 5, OD.fmt(t, "usd_compact"), { "text-anchor": "end" }));
+    });
+    years.forEach(function (y, i) {
+      var cx = left + slot * i + slot / 2;
+      var isLast = i === years.length - 1;
+      if ((i % every === 0 && i <= years.length - 1 - every) || isLast) {
+        svg.appendChild(text(cx, base + 34, String(y.year), { "text-anchor": "middle", class: isLast ? "lbl-strong" : null }));
+      }
+      if (typeof y.land !== "number" && typeof y.improvement !== "number") return;
+      var land = y.land || 0, impr = y.improvement || 0;
+      svg.appendChild(S("rect", { x: cx - bw / 2, y: yS(land), width: bw, height: base - yS(land), class: "bar-land" + (isLast ? " bar-latest" : "") }));
+      if (impr > 0) {
+        svg.appendChild(S("rect", { x: cx - bw / 2, y: yS(land + impr), width: bw, height: yS(land) - yS(land + impr), class: "bar-impr" + (isLast ? " bar-latest" : "") }));
+      }
+      var tip = S("title", {}, y.year + ": " + OD.fmt(land + impr, "usd"));
+      svg.lastChild.appendChild(tip);
+      if (isLast && land + impr > 0) {
+        svg.appendChild(text(cx, yS(land + impr) - 12, OD.fmt(land + impr, "usd_compact"), { "text-anchor": "middle", class: "lbl-accent", "font-size": 18 }));
+      }
+    });
+    return svg;
+  };
+
+  function toTime(iso) { var p = String(iso).split("-"); return Date.UTC(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+  var DASH = ["", "10 7", "3 6", "16 6 3 6", "2 4"];
+
+  /** Multi-series line chart. Nulls break the line; no interpolation across gaps. */
+  OD.lineChart = function (spec) {
+    var H = 560, top = 34, base = 492, left = 104, right = W - 290, fmt = spec.value_fmt || "dec1";
+    var pts = [];
+    spec.series.forEach(function (s) { s.points.forEach(function (p) { if (typeof p[1] === "number") pts.push(p); }); });
+    var xs = pts.map(function (p) { return toTime(p[0]); }), ys = pts.map(function (p) { return p[1]; });
+    var yt = niceTicks(Math.min.apply(null, ys), Math.max.apply(null, ys), 5);
+    var x = scale(Math.min.apply(null, xs), Math.max.apply(null, xs), left, right);
+    var y = scale(yt[0], yt[yt.length - 1], base, top), svg = root(H);
+    yt.forEach(function (t) {
+      svg.appendChild(S("line", { x1: left, x2: right, y1: y(t), y2: y(t), class: "grid" }));
+      svg.appendChild(text(left - 14, y(t) + 5, OD.fmt(t, fmt), { "text-anchor": "end" }));
+    });
+    svg.appendChild(S("line", { x1: left, x2: right, y1: base, y2: base, class: "axis" }));
+    var y0 = new Date(Math.min.apply(null, xs)).getUTCFullYear(), y1 = new Date(Math.max.apply(null, xs)).getUTCFullYear();
+    niceTicks(y0, y1, 8).forEach(function (yr) {
+      if (yr < y0 || yr > y1 || yr % 1) return;
+      svg.appendChild(text(x(Date.UTC(yr, 0, 1)), base + 34, String(yr), { "text-anchor": "middle" }));
+    });
+    spec.series.forEach(function (s, i) {
+      var d = "", pen = false, last = null, segs = [], curSeg = [];
+      s.points.forEach(function (p) {
+        if (typeof p[1] !== "number") {
+          pen = false;
+          if (curSeg.length > 1) segs.push(curSeg);
+          curSeg = [];
+          return;
+        }
+        var px = x(toTime(p[0])), py = y(p[1]);
+        d += (pen ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1);
+        curSeg.push([px, py]);
+        pen = true; last = p;
+      });
+      if (curSeg.length > 1) segs.push(curSeg);
+      var hl = s.name === spec.highlight;
+      if (hl) {
+        segs.forEach(function (seg) {
+          var ad = "M" + seg[0][0].toFixed(1) + " " + base.toFixed(1) +
+            seg.map(function (pt) { return "L" + pt[0].toFixed(1) + " " + pt[1].toFixed(1); }).join("") +
+            "L" + seg[seg.length - 1][0].toFixed(1) + " " + base.toFixed(1) + "Z";
+          svg.appendChild(S("path", { d: ad, class: "series-area" }));
+        });
+      }
+      svg.appendChild(S("path", { d: d, class: "series" + (hl ? " hl" : ""), "stroke-dasharray": hl ? "" : DASH[i % DASH.length] }));
+      if (last) {
+        svg.appendChild(text(x(toTime(last[0])) + 16, y(last[1]) + 6, s.name + "  " + OD.fmt(last[1], fmt),
+          { class: hl ? "lbl-accent" : "lbl-strong", "font-size": 18 }));
+      }
+    });
+    return svg;
+  };
+})(window.OD = window.OD || {});
+
+/* deck-slides.js: one renderer per slide type. Each returns the sheet body content. */
+(function (OD) {
+  "use strict";
+  var h = OD.h;
+  var S = OD.svg;
+
+  var KIND_LABEL = {
+    property_due_diligence: { en: "SINGLE-PROPERTY DUE DILIGENCE", zh: "单套房源公共记录尽调" },
+    market_comparison: { en: "MULTI-AREA MARKET COMPARISON", zh: "多区域市场基本面对比" },
+    comps_screen: { en: "COMPARABLE SALES SCREEN", zh: "可比成交与定价筛选" },
+    custom: { en: "PUBLIC RECORD BRIEFING", zh: "公共记录研究简报" }
+  };
+
+  function topoBackdrop() {
+    var paths = [
+      "M-80 860 C 260 720, 520 940, 880 760 C 1220 590, 1520 780, 2000 540",
+      "M-80 760 C 290 610, 540 830, 910 650 C 1260 480, 1560 660, 2000 420",
+      "M-80 660 C 310 510, 560 720, 940 540 C 1300 370, 1600 550, 2000 300",
+      "M-80 560 C 330 410, 580 610, 970 430 C 1340 260, 1640 440, 2000 180",
+      "M-80 460 C 350 310, 600 500, 1000 320 C 1380 150, 1680 330, 2000 60"
+    ];
+    var svg = S("svg", { class: "cover-topo", viewBox: "0 0 1920 1080", fill: "none", "aria-hidden": "true" });
+    paths.forEach(function (d) { svg.appendChild(S("path", { d: d, stroke: "currentColor", "stroke-width": "1.2" })); });
+    svg.appendChild(S("line", { x1: "1180", y1: "0", x2: "1180", y2: "1080", stroke: "currentColor", "stroke-width": "0.7", "stroke-dasharray": "4 8" }));
+    return svg;
+  }
+
+  function register(group, ctx) {
+    var rows = (group.rows || []).map(function (r) {
+      var label = h("div", { cls: "register-label" }, [r.label, r.period ? h("small", { text: r.period }) : null]);
+      return h("div", { cls: "register-row" }, [label, h("div", { cls: "register-value" }, [OD.value(r.value, r.fmt, ctx)])]);
+    });
+    return h("div", { cls: "register-group" }, [group.heading ? h("div", { cls: "register-heading", text: group.heading }) : null].concat(rows));
+  }
+
+  function legend(items) {
+    return h("div", { cls: "legend" }, items.map(function (it) {
+      return h("span", {}, [h("i", { style: "background:var(" + it[1] + ")" }), it[0]]);
+    }));
+  }
+
+  var R = {};
+
+  R.cover = function (s, ctx) {
+    var m = ctx.report.meta;
+    var kindInfo = KIND_LABEL[m.kind] || KIND_LABEL.custom;
+    var docLabel = OD.lang === "zh" ? kindInfo.zh : kindInfo.en;
+    var topbar = h("div", { cls: "cover-topbar" }, [
+      h("div", { cls: "cover-brand" }, [h("span", { cls: "cover-dot" }), "OPENDEED RESEARCH"]),
+      h("div", { text: docLabel })
+    ]);
+    var left = h("div", {}, [
+      m.subject_ref ? h("div", { cls: "cover-kicker", text: m.subject_ref + (m.as_of ? " · " + OD.fmtDate(m.as_of) : "") }) : null,
+      h("h1", { cls: "cover-title", text: m.title }),
+      m.subtitle ? h("p", { cls: "cover-sub", text: m.subtitle }) : null,
+      s.summary ? h("p", { cls: "cover-summary", text: s.summary }) : null,
+      s.coordinates ? h("p", { cls: "cover-coords num", text: s.coordinates }) : null
+    ]);
+    var dossierTitle = OD.lang === "zh" ? "核心档案 · DOSSIER" : "PARCEL DOSSIER";
+    var right = s.facts ? h("aside", { cls: "cover-dossier" }, [register({ heading: dossierTitle, rows: s.facts }, ctx)]) : h("div");
+    return [topoBackdrop(), topbar, h("div", { cls: "cover" }, [left, right])];
+  };
+
+  R.section = function (s, ctx) {
+    var m = ctx.report.meta;
+    var topbar = h("div", { cls: "cover-topbar" }, [
+      h("div", { cls: "cover-brand" }, [h("span", { cls: "cover-dot" }), "OPENDEED RESEARCH"]),
+      h("div", { text: m.subject_ref || m.title })
+    ]);
+    var body = h("div", { cls: "section-body" }, [
+      s.num ? h("div", { cls: "section-num", text: s.num }) : null,
+      h("h2", { cls: "section-title", text: s.title || "" }),
+      s.subtitle ? h("p", { cls: "section-sub", text: s.subtitle }) : null
+    ]);
+    return [topoBackdrop(), topbar, body];
+  };
+
+  R.finding = function (s, ctx) {
+    var items = (s.points || []).map(function (p) {
+      return h("div", { cls: "ledger-item" }, [
+        h("div", { cls: "ledger-value num" }, [OD.value(p.value, p.fmt, ctx)]),
+        h("div", {}, [
+          h("div", { cls: "ledger-label", text: p.label }),
+          p.detail ? h("div", { cls: "ledger-detail", text: p.detail }) : null
+        ])
+      ]);
+    });
+    return h("div", { cls: "verdict-grid" }, [
+      h("div", { cls: "verdict-left" }, [h("p", { cls: "statement", text: s.statement })]),
+      items.length ? h("div", { cls: "ledger" }, items) : h("div")
+    ]);
+  };
+
+  R.facts = function (s, ctx) {
+    var groups = s.groups || [];
+    return h("div", { cls: "columns c" + Math.min(Math.max(groups.length, 2), 3) },
+      groups.map(function (g) { return register(g, ctx); }));
+  };
+
+  R.table = function (s, ctx) {
+    var cols = s.columns || [], flagged = (s.rows || []).some(function (r) { return r.flag; });
+    var head = cols.map(function (c) { return h("th", { cls: c.align === "right" || isNum(c.fmt) ? "r" : null, text: c.label }); });
+    if (flagged) head.push(h("th", { text: s.flag_label || "Flag" }));
+    var body = (s.rows || []).map(function (r) {
+      var tds = cols.map(function (c) {
+        return h("td", { cls: isNum(c.fmt) || c.align === "right" ? "r" : null }, [cellOrLink(r.cells[c.key], c, ctx)]);
+      });
+      if (flagged) tds.push(h("td", { cls: "flag-cell", text: r.flag || "" }));
+      return h("tr", { cls: [r.highlight ? "hl" : "", r.flag ? "flagged" : ""].join(" ").trim() || null }, tds);
+    });
+    var foot = s.summary ? h("tfoot", {}, [h("tr", {}, cols.map(function (c) {
+      var v = s.summary[c.key];
+      return h("td", { cls: isNum(c.fmt) ? "r" : null }, [v === undefined ? "" : OD.value(v, c.fmt, ctx)]);
+    }).concat(flagged ? [h("td")] : []))]) : null;
+    return h("table", { cls: "tbl" + ((s.rows || []).length > 10 ? " dense" : "") },
+      [h("thead", {}, [h("tr", {}, head)]), h("tbody", {}, body), foot]);
+  };
+
+  function isNum(fmt) { return fmt && fmt !== "text" && fmt !== "date"; }
+  function cellOrLink(raw, col, ctx) {
+    var node = OD.value(raw, col.fmt, ctx);
+    var url = raw && typeof raw === "object" ? raw.url : null;
+    return url ? h("a", { href: url, target: "_blank", rel: "noopener" }, [node]) : node;
+  }
+
+  R.price_position = function (s) {
+    var zh = OD.lang === "zh", comma = zh ? "\uff0c" : ", ", stop = zh ? "\u3002" : ".";
+    var meta = [];
+    if (typeof s.sample_n === "number") {
+      meta.push(s.sample_n + " " + OD.t("salesShown") +
+        (typeof s.total_matching === "number" ? comma + s.total_matching + " " + OD.t("matching") : ""));
+    }
+    if (s.scope) meta.push(s.scope.replace(/[\u3002.]\s*$/, ""));
+    var text = meta.join(zh ? "\u3002" : ". ") + (meta.length ? stop : "");
+    return h("div", { cls: "chart-wrap" }, [OD.numberLine(s), text ? h("p", { cls: "sheet-note", text: text }) : null]);
+  };
+
+  R.appraisal_history = function (s) {
+    return h("div", { cls: "chart-wrap" }, [
+      legend([[OD.t("land"), "--ink-3"], [OD.t("impr"), "--accent"]]),
+      OD.stackedBars(s.years || [])
+    ]);
+  };
+
+  R.trend = function (s) {
+    return h("div", { cls: "chart-wrap" }, [
+      s.unit_label ? h("p", { cls: "sheet-note", text: s.unit_label }) : null,
+      OD.lineChart(s)
+    ]);
+  };
+
+  R.comparison = function (s, ctx) {
+    var areas = s.areas || [];
+    var head = [h("th", { text: s.metric_label || "" })].concat(areas.map(function (a) { return h("th", { cls: "r", text: a }); }));
+    var rows = (s.metrics || []).map(function (m) {
+      var vals = m.values.map(function (v) { return OD.cell(v, m.fmt).v; });
+      var complete = vals.every(function (v) { return typeof v === "number"; });
+      var best = m.better && complete ? (m.better === "lower" ? Math.min : Math.max).apply(null, vals) : null;
+      var label = h("td", {}, [m.label, m.period ? h("div", { cls: "tb-label", text: m.period }) : null]);
+      return h("tr", {}, [label].concat(m.values.map(function (v, i) {
+        return h("td", { cls: "r" + (best !== null && vals[i] === best ? " better" : "") }, [OD.value(v, m.fmt, ctx)]);
+      })));
+    });
+    return h("table", { cls: "tbl" }, [h("thead", {}, [h("tr", {}, head)]), h("tbody", {}, rows)]);
+  };
+
+  R.gaps = function (s) {
+    return h("div", { cls: "gap-list" }, (s.items || []).map(function (g) {
+      return h("div", { cls: "gap-item" }, [h("div", { cls: "gap-what", text: g.what }), h("div", { cls: "gap-why", text: g.why })]);
+    }));
+  };
+
+  R.text = function (s) {
+    var paras = h("div", {}, (s.paragraphs || []).map(function (p) { return h("p", { text: p }); }));
+    return h("div", { cls: "prose" }, [paras, s.aside ? h("div", { cls: "aside", text: s.aside }) : null]);
+  };
+
+  R.sources = function (s, ctx) {
+    var rep = ctx.report, m = rep.meta;
+    var srcs = (rep.sources || []).map(function (src) {
+      var bits = [src.publisher, src.license_status ? OD.t("license") + ": " + src.license_status : null,
+        src.as_of ? OD.t("retrieved") + ": " + OD.fmtDate(src.as_of) : null].filter(Boolean);
+      return h("div", { cls: "src-item" }, [h("a", { href: src.landing_url, target: "_blank", rel: "noopener" }, [h("b", { text: src.name })]),
+        h("div", { cls: "meta", text: bits.join("; ") })]);
+    });
+    var links = (m.links || []).map(function (l) {
+      return h("div", { cls: "src-item" }, [h("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label })]);
+    });
+    var left = h("div", {}, srcs.concat(links.length ? [h("div", { cls: "register-heading", style: "margin-top:26px", text: OD.t("verify") })].concat(links) : []));
+    var ids = ctx.allLineage.filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var right = h("div", {}, [
+      h("div", { cls: "register-heading", text: OD.t("caveats") }),
+      h("ul", { cls: "caveat-list" }, (m.caveats || []).map(function (c) { return h("li", { text: c }); })),
+      ids.length ? h("div", { cls: "register-heading", style: "margin-top:22px", text: OD.t("lineage") }) : null,
+      ids.length ? h("p", { cls: "lineage num", text: ids.join("  ") }) : null
+    ]);
+    return h("div", { cls: "src-grid" }, [left, right]);
+  };
+
+  OD.renderers = R;
+})(window.OD = window.OD || {});
+
+/* deck-core.js: reads embedded report JSON, builds sheets, scaling, navigation, theme switcher, reading view. */
+(function (OD) {
+  "use strict";
+  var h = OD.h;
+
+  var DEFAULT_THEME_BY_KIND = {
+    property_due_diligence: "knight-wealth",
+    market_comparison: "cbre-research",
+    comps_screen: "ft-broadsheet",
+    custom: "knight-wealth"
+  };
+
+  var THEME_OPTIONS = [
+    ["knight-wealth", "Knight Frank"],
+    ["savills-arch", "Savills Arch"],
+    ["cbre-research", "CBRE Research"],
+    ["ft-broadsheet", "FT Broadsheet"],
+    ["obsidian-exec", "Obsidian Dark"]
+  ];
+
+  var EYEBROW = {
+    finding: { en: "EXECUTIVE VERDICT", zh: "核心结论" },
+    price_position: { en: "VALUATION POSITIONING", zh: "价位定位分析" },
+    appraisal_history: { en: "ASSESSED VALUE HISTORY", zh: "官方评估演变" },
+    table: { en: "VERIFIED LEDGER", zh: "公开记录台账" },
+    facts: { en: "NEIGHBORHOOD CONTEXT", zh: "片区基本面" },
+    comparison: { en: "SIDE-BY-SIDE COMPARISON", zh: "多区域横向对比" },
+    trend: { en: "HISTORICAL TRAJECTORY", zh: "长期趋势追踪" },
+    gaps: { en: "SCOPE & VERIFICATION GAPS", zh: "尽调边界与核查盲区" },
+    text: { en: "ANALYTICAL MEMO", zh: "专题分析备忘" },
+    sources: { en: "PROVENANCE & LINEAGE", zh: "数据溯源与免责说明" }
+  };
+
+  function sourceNames(report, ids) {
+    var by = {};
+    (report.sources || []).forEach(function (s) { by[s.id] = s.short_name || s.publisher || s.name; });
+    var names = (ids || []).map(function (id) { return by[id] || id; });
+    return names.filter(function (n, i) { return names.indexOf(n) === i; }).join("; ");
+  }
+
+  function titleBlock(report, slide, i, n) {
+    var m = report.meta;
+    function cell(label, value, cls) {
+      return h("div", { cls: "tb-cell" }, [h("div", { cls: "tb-label", text: label }), h("div", { cls: "tb-value " + (cls || ""), text: value, title: value })]);
+    }
+    var srcIds = slide.type === "sources" || slide.type === "cover" ? (report.sources || []).map(function (s) { return s.id; }) : slide.sources;
+    return h("div", { cls: "titleblock" }, [
+      h("div", { cls: "tb-cell" }, [h("div", { cls: "tb-mark", text: "OpenDeed" })]),
+      cell(OD.t("subject"), m.subject_ref || m.title),
+      cell(OD.t("asOf"), OD.fmtDate(m.as_of), "num"),
+      cell(OD.t("source"), sourceNames(report, srcIds) || "\u2014"),
+      cell(OD.t("sheet"), (i + 1) + " " + OD.t("of") + " " + n, "num")
+    ]);
+  }
+
+  function buildSheet(report, slide, i, n, allLineage) {
+    var notes = [];
+    var ctx = { report: report, lineage: [], allLineage: allLineage,
+      footnote: function (reason) { var k = notes.indexOf(reason); if (k < 0) { notes.push(reason); k = notes.length - 1; } return k + 1; } };
+    var render = OD.renderers[slide.type];
+    var body = render ? render(slide, ctx) : h("p", { text: "Unknown slide type: " + slide.type });
+    var isFullDark = slide.type === "cover" || slide.type === "section";
+    var cls = "sheet" + (slide.type === "cover" ? " sheet-cover" : slide.type === "section" ? " sheet-section" : "");
+    var sheet = h("section", { cls: cls, "data-slide-id": slide.id, "aria-label": slide.title || report.meta.title });
+    if (report.meta.is_demo) sheet.appendChild(h("div", { cls: "demo-band", text: OD.t("demo") }));
+    if (isFullDark) {
+      [].concat(body).forEach(function (el) { if (el) sheet.appendChild(el); });
+    } else {
+      var eb = EYEBROW[slide.type];
+      var ebLabel = eb ? (OD.lang === "zh" ? eb.zh : eb.en) : slide.type.toUpperCase();
+      sheet.appendChild(h("div", { cls: "sheet-eyebrow" }, [
+        h("span", { text: ebLabel }),
+        h("span", { cls: "sec-ref", text: (report.meta.subject_ref || report.meta.title) })
+      ]));
+      sheet.appendChild(h("header", { cls: "sheet-head" }, [h("h2", { cls: "sheet-title", text: slide.title || OD.t("sources") })]));
+      var wrap = h("div", { cls: "sheet-body" }, [].concat(body));
+      notes.forEach(function (r, k) { wrap.appendChild(h("p", { cls: "sheet-note", text: (k + 1) + ". " + OD.t("na") + ": " + r })); });
+      if (slide.note) wrap.appendChild(h("p", { cls: "sheet-note" + (slide.note_kind === "warning" ? " warn" : ""), text: slide.note }));
+      sheet.appendChild(wrap);
+    }
+    sheet.appendChild(titleBlock(report, slide, i, n));
+    Array.prototype.push.apply(allLineage, ctx.lineage);
+    return h("div", { cls: "frame" }, [sheet]);
+  }
+
+  function init() {
+    var node = document.getElementById("opendeed-report");
+    var report = JSON.parse(node.textContent);
+    var m = report.meta || {};
+    OD.lang = m.lang === "zh" ? "zh" : "en";
+    document.documentElement.lang = OD.lang === "zh" ? "zh-CN" : "en";
+    var activeTheme = m.theme || DEFAULT_THEME_BY_KIND[m.kind] || "knight-wealth";
+    if (activeTheme === "plat") activeTheme = "knight-wealth";
+    if (activeTheme === "diazo") activeTheme = "cbre-research";
+    if (activeTheme === "projector") activeTheme = "obsidian-exec";
+    document.documentElement.setAttribute("data-theme", activeTheme);
+    document.title = m.title + (m.subtitle ? " \u2014 " + m.subtitle : "");
+
+    var slides = (report.slides || []).filter(function (s) { return s.type !== "sources"; });
+    slides.push({ id: "sources", type: "sources", title: OD.t("sources") });
+    var deck = document.getElementById("deck"), lineage = [], n = slides.length;
+    var frames = slides.map(function (s, i) { return buildSheet(report, s, i, n, lineage); });
+    frames.forEach(function (f) { deck.appendChild(f); });
+
+    var cur = 0;
+    function go(i) {
+      cur = Math.max(0, Math.min(n - 1, i));
+      frames.forEach(function (f, k) { f.classList.toggle("active", k === cur); });
+      counter.textContent = (cur + 1) + " / " + n;
+      if (history.replaceState) history.replaceState(null, "", "#" + (cur + 1));
+    }
+    function reading() { return document.body.classList.contains("mode-scroll"); }
+    function fit() {
+      var s = reading() ? window.innerWidth / 1920 : Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      document.documentElement.style.setProperty("--s", s);
+    }
+    function setReading(on) {
+      document.body.classList.toggle("mode-scroll", on);
+      toggle.textContent = on ? OD.t("present") : OD.t("read");
+      fit();
+      if (on) frames[cur].scrollIntoView(); else go(cur);
+    }
+
+    var themeSel = h("select", { "aria-label": "Theme" }, THEME_OPTIONS.map(function (opt) {
+      var o = h("option", { value: opt[0], text: opt[1] });
+      if (opt[0] === activeTheme) o.selected = true;
+      return o;
+    }));
+    themeSel.onchange = function () { document.documentElement.setAttribute("data-theme", themeSel.value); };
+
+    var counter = h("span", { cls: "num" });
+    var toggle = h("button", { type: "button" });
+    var prev = h("button", { type: "button", "aria-label": OD.t("prev"), text: "\u2039" });
+    var next = h("button", { type: "button", "aria-label": OD.t("next"), text: "\u203a" });
+    prev.onclick = function () { go(cur - 1); };
+    next.onclick = function () { go(cur + 1); };
+    toggle.onclick = function () { setReading(!reading()); };
+    document.body.appendChild(h("nav", { cls: "nav" }, [themeSel, toggle, prev, counter, next]));
+
+    document.addEventListener("keydown", function (e) {
+      if (reading() || e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === "SELECT") return;
+      var k = e.key;
+      if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+      else if (k === "Home") go(0);
+      else if (k === "End") go(n - 1);
+    });
+    var x0 = null;
+    deck.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    deck.addEventListener("touchend", function (e) {
+      if (x0 === null || reading()) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    });
+    window.addEventListener("resize", fit);
+
+    var start = parseInt((location.hash || "").slice(1), 10);
+    go(isNaN(start) ? 0 : start - 1);
+    var params = new URLSearchParams(location.search);
+    setReading(params.get("view") === "read" || (params.get("view") !== "sheet" && window.innerWidth < window.innerHeight));
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})(window.OD = window.OD || {});
+
+</script>
+</body>
+</html>
