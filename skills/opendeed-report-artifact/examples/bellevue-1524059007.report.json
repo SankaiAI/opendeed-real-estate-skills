@@ -1,0 +1,986 @@
+{
+ "schema": "opendeed.report/v1",
+ "meta": {
+  "kind": "property_due_diligence",
+  "title": "4282 131st Pl SE, Bellevue",
+  "subtitle": "A public-record check of the October 6, 2026 sale",
+  "subject_ref": "PIN 1524059007",
+  "as_of": "2026-11-30",
+  "theme": "plat",
+  "lang": "en",
+  "is_demo": false,
+  "links": [
+   {
+    "label": "OpenDeed parcel page",
+    "url": "https://opendeed.org/property/1524059007"
+   },
+   {
+    "label": "King County eRealProperty record",
+    "url": "https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=1524059007"
+   }
+  ],
+  "caveats": [
+   "Discrete closed sales are never interpolated into continuous price series between transfers.",
+   "Non-arm's-length transfers (gifts, quitclaims, multi-parcel groups) are explicitly flagged.",
+   "Owner names and mailing addresses are excluded (WA RCW 42.56.070(9) privacy minimization).",
+   "Comparable sales are the 15 most recent arm's-length single-family sales in ZCTA 98006 returned by search_recent_sales; the subject's own sale is excluded from the comparison median.",
+   "Appraised value is the King County assessor's valuation, not the property tax owed.",
+   "City values reflect the primary public school district serving that municipality; school district attendance boundaries do not always match city borders 1:1 — verify parcel assignment with the district.",
+   "ACS 5-year values are rolling estimates with margins of error.",
+   "Gross rent yield is a gross median ratio before taxes, insurance, HOA and vacancy; it is not a cap rate."
+  ]
+ },
+ "sources": [
+  {
+   "id": "county_sales",
+   "short_name": "King County Assessor",
+   "name": "King County Real Property Parcels, Appraised Values & Sales (Non-PII)",
+   "publisher": "King County GIS / Department of Assessments",
+   "landing_url": "https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/look-up-property-information",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "wa_ospi",
+   "short_name": "WA OSPI",
+   "name": "Washington State Report Card Assessment Data (Smarter Balanced)",
+   "publisher": "Washington State OSPI",
+   "landing_url": "https://data.wa.gov/education/Report-Card-Assessment-School-Years-2021-22-Throug/9fjj-2374",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "acs",
+   "short_name": "Census ACS",
+   "name": "American Community Survey (ACS) 5-Year Detailed Tables",
+   "publisher": "U.S. Census Bureau",
+   "landing_url": "https://www.census.gov/programs-surveys/acs/data/data-via-api.html",
+   "license_status": "verified",
+   "as_of": "2026-11-29"
+  },
+  {
+   "id": "lodes",
+   "short_name": "Census LEHD",
+   "name": "LEHD Origin-Destination Employment Statistics (LODES8)",
+   "publisher": "U.S. Census Bureau (LEHD)",
+   "landing_url": "https://lehd.ces.census.gov/data/",
+   "license_status": "verified",
+   "as_of": "2026-11-29"
+  },
+  {
+   "id": "transit",
+   "short_name": "Sound Transit",
+   "name": "Sound Transit Open Transit Data (GTFS Rail & Regional)",
+   "publisher": "Sound Transit",
+   "landing_url": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd",
+   "license_status": "verified",
+   "as_of": "2026-11-29"
+  }
+ ],
+ "slides": [
+  {
+   "id": "cover",
+   "type": "cover",
+   "summary": "The home sold for $2,721,000, within 0.5% of its 2027 tax-year appraisal. Per square foot it sold above most recent single-family sales in ZIP 98006; only 3 of the 14 other sales went for more.",
+   "coordinates": "47.5690° N, 122.1642° W",
+   "facts": [
+    {
+     "label": "Parcel number",
+     "value": "1524059007"
+    },
+    {
+     "label": "Property type",
+     "value": "Single Family"
+    },
+    {
+     "label": "Year built",
+     "value": {
+      "v": 2015,
+      "fmt": "year"
+     }
+    },
+    {
+     "label": "Building area, sq ft",
+     "value": 3620
+    }
+   ]
+  },
+  {
+   "id": "finding",
+   "type": "finding",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "What the record says about this sale",
+   "statement": "The sale price sits almost exactly on the county's appraisal, and above what nearby single-family homes sold for per square foot.",
+   "points": [
+    {
+     "value": {
+      "v": 2721000.0,
+      "fmt": "usd"
+     },
+     "label": "Recorded sale price",
+     "detail": "October 6, 2026; qualified as arm's length"
+    },
+    {
+     "value": {
+      "v": 0.9956,
+      "fmt": "ratio"
+     },
+     "label": "Sale price ÷ 2027 appraisal",
+     "detail": "Appraised total $2,733,000; other recent sales: median 0.97×"
+    },
+    {
+     "value": {
+      "v": 751.66,
+      "fmt": "usd_sqft"
+     },
+     "label": "Price per square foot",
+     "detail": "Median of the 14 other sales: $604"
+    }
+   ]
+  },
+  {
+   "id": "price-position",
+   "type": "price_position",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "At $752 per square foot, only 3 of 14 other recent sales in 98006 went for more",
+   "axis_fmt": "usd_sqft",
+   "comps": [
+    {
+     "label": "16036 SE 44th Ct",
+     "v": 532.99
+    },
+    {
+     "label": "11707 SE 65th St",
+     "v": 635.84
+    },
+    {
+     "label": "17120 SE 58th St",
+     "v": 600.59
+    },
+    {
+     "label": "14716 SE 39th St",
+     "v": 815.45
+    },
+    {
+     "label": "4342 Somerset Blvd SE",
+     "v": 987.62
+    },
+    {
+     "label": "5059 116th Ave SE",
+     "v": 501.93
+    },
+    {
+     "label": "4909 122nd Ave SE",
+     "v": 516.86
+    },
+    {
+     "label": "4651 171st Ave SE",
+     "v": 606.47
+    },
+    {
+     "label": "6101 167th Ave SE",
+     "v": 527.89
+    },
+    {
+     "label": "11715 SE 61st Pl",
+     "v": 612.03
+    },
+    {
+     "label": "87 Cascade Ky",
+     "v": 1072.56
+    },
+    {
+     "label": "7123 172nd Ave SE",
+     "v": 561.31
+    },
+    {
+     "label": "3739 139th Ave SE",
+     "v": 648.15
+    },
+    {
+     "label": "20 Cascade Ky",
+     "v": 588.47
+    }
+   ],
+   "median": {
+    "v": 603.53,
+    "label": "Median of 14 other sales, $/sq ft"
+   },
+   "markers": [
+    {
+     "label": "This sale, $/sq ft",
+     "v": 751.66,
+     "kind": "subject"
+    }
+   ],
+   "sample_n": 14,
+   "total_matching": 178,
+   "scope": "Arm's-length single-family sales in ZCTA 98006 recorded September 17 to October 7, 2026, with the subject's own sale removed",
+   "note": "The median is computed from the 14 listed sales. The MCP summary median of $2,195,000 is a sale-price median that includes this home."
+  },
+  {
+   "id": "deed-ledger",
+   "type": "table",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "Three market sales since 2016; three other recorded transfers are not market prices",
+   "flag_label": "Why it is excluded",
+   "columns": [
+    {
+     "key": "date",
+     "label": "Recorded",
+     "fmt": "date"
+    },
+    {
+     "key": "price",
+     "label": "Recorded price",
+     "fmt": "usd"
+    },
+    {
+     "key": "kind",
+     "label": "Treatment",
+     "fmt": "text"
+    },
+    {
+     "key": "rec",
+     "label": "Recording number",
+     "fmt": "text"
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "date": {
+       "v": "2026-10-06",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 2721000.0,
+       "fmt": "usd"
+      },
+      "kind": "Market sale",
+      "rec": "20261009000216"
+     }
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2025-09-10",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 0.0,
+       "fmt": "usd"
+      },
+      "kind": "Not a market price",
+      "rec": "20250915000494"
+     },
+     "flag": "Zero or missing recorded sale price"
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2021-03-04",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 2278000.0,
+       "fmt": "usd"
+      },
+      "kind": "Market sale",
+      "rec": "20210305001455"
+     }
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2016-07-19",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 1700000.0,
+       "fmt": "usd"
+      },
+      "kind": "Market sale",
+      "rec": "20160728001763"
+     }
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2013-04-16",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 655000.0,
+       "fmt": "usd"
+      },
+      "kind": "Not a market price",
+      "rec": "20130418001536"
+     },
+     "flag": "Assessor SaleReason=8"
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2010-03-19",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 0.0,
+       "fmt": "usd"
+      },
+      "kind": "Not a market price",
+      "rec": "20100323000293"
+     },
+     "flag": "Zero or missing recorded sale price"
+    }
+   ],
+   "note": "Only arm's-length sales are used as prices. $0 and assessor-flagged transfers are shown for completeness and excluded from every comparison."
+  },
+  {
+   "id": "appraisal",
+   "type": "appraisal_history",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "The 2027 appraisal is $1.21M land and $1.53M building; land is 44% of the total",
+   "years": [
+    {
+     "year": 2000,
+     "land": 80000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2001,
+     "land": 145000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2002,
+     "land": 159000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2003,
+     "land": 172000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2004,
+     "land": 178000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2005,
+     "land": 181000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2006,
+     "land": 195000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2007,
+     "land": 388000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2008,
+     "land": 446000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2009,
+     "land": 503000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2010,
+     "land": 417000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2011,
+     "land": 417000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2012,
+     "land": 417000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2013,
+     "land": 357000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2014,
+     "land": 208000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2015,
+     "land": 367000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2016,
+     "land": 392000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2017,
+     "land": 428000.0,
+     "improvement": 766000.0
+    },
+    {
+     "year": 2018,
+     "land": 479000.0,
+     "improvement": 856000.0
+    },
+    {
+     "year": 2019,
+     "land": 570000.0,
+     "improvement": 1312000.0
+    },
+    {
+     "year": 2020,
+     "land": 541000.0,
+     "improvement": 1234000.0
+    },
+    {
+     "year": 2021,
+     "land": 557000.0,
+     "improvement": 1271000.0
+    },
+    {
+     "year": 2022,
+     "land": 818000.0,
+     "improvement": 1230000.0
+    },
+    {
+     "year": 2023,
+     "land": 1169000.0,
+     "improvement": 1715000.0
+    },
+    {
+     "year": 2024,
+     "land": 967000.0,
+     "improvement": 1435000.0
+    },
+    {
+     "year": 2025,
+     "land": 1063000.0,
+     "improvement": 1245000.0
+    },
+    {
+     "year": 2026,
+     "land": 1148000.0,
+     "improvement": 1751000.0
+    },
+    {
+     "year": 2027,
+     "land": 1205000.0,
+     "improvement": 1528000.0
+    }
+   ],
+   "note": "Assessor appraised value by tax year, not tax owed. Improvement value is recorded as $0 through tax year 2016."
+  },
+  {
+   "id": "comps",
+   "type": "table",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "Other recent sales closed at a median 0.97× their 2027 appraisal; this one closed at 1.00×",
+   "columns": [
+    {
+     "key": "addr",
+     "label": "Address",
+     "fmt": "text"
+    },
+    {
+     "key": "date",
+     "label": "Sold",
+     "fmt": "date"
+    },
+    {
+     "key": "price",
+     "label": "Sale price",
+     "fmt": "usd"
+    },
+    {
+     "key": "sqft",
+     "label": "Sq ft",
+     "fmt": "int"
+    },
+    {
+     "key": "built",
+     "label": "Built",
+     "fmt": "year"
+    },
+    {
+     "key": "ppsf",
+     "label": "$/sq ft",
+     "fmt": "usd_sqft"
+    },
+    {
+     "key": "appr",
+     "label": "2027 appraisal",
+     "fmt": "usd"
+    },
+    {
+     "key": "ratio",
+     "label": "Sale ÷ appraisal",
+     "fmt": "ratio"
+    }
+   ],
+   "rows": [
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "5059 116th Ave SE",
+       "url": "https://opendeed.org/property/6071000070"
+      },
+      "date": {
+       "v": "2026-09-29",
+       "fmt": "date"
+      },
+      "price": 1300000.0,
+      "sqft": 2590,
+      "built": 1958,
+      "ppsf": 501.93,
+      "appr": 1362000.0,
+      "ratio": 0.9545
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "4909 122nd Ave SE",
+       "url": "https://opendeed.org/property/6072400410"
+      },
+      "date": {
+       "v": "2026-09-26",
+       "fmt": "date"
+      },
+      "price": 1318000.0,
+      "sqft": 2550,
+      "built": 1972,
+      "ppsf": 516.86,
+      "appr": 1333000.0,
+      "ratio": 0.9887
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "6101 167th Ave SE",
+       "url": "https://opendeed.org/property/8665100080"
+      },
+      "date": {
+       "v": "2026-09-22",
+       "fmt": "date"
+      },
+      "price": 2555000.0,
+      "sqft": 4840,
+      "built": 2012,
+      "ppsf": 527.89,
+      "appr": 2540000.0,
+      "ratio": 1.0059
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "16036 SE 44th Ct",
+       "url": "https://opendeed.org/property/1424059176"
+      },
+      "date": {
+       "v": "2026-10-07",
+       "fmt": "date"
+      },
+      "price": 2100000.0,
+      "sqft": 3940,
+      "built": 2025,
+      "ppsf": 532.99,
+      "appr": 2553000.0,
+      "ratio": 0.8226
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "7123 172nd Ave SE",
+       "url": "https://opendeed.org/property/0715010520"
+      },
+      "date": {
+       "v": "2026-09-21",
+       "fmt": "date"
+      },
+      "price": 3250000.0,
+      "sqft": 5790,
+      "built": 2014,
+      "ppsf": 561.31,
+      "appr": 3081000.0,
+      "ratio": 1.0549
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "20 Cascade Ky",
+       "url": "https://opendeed.org/property/6065300100"
+      },
+      "date": {
+       "v": "2026-09-17",
+       "fmt": "date"
+      },
+      "price": 2195000.0,
+      "sqft": 3730,
+      "built": 1974,
+      "ppsf": 588.47,
+      "appr": 2646000.0,
+      "ratio": 0.8296
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "17120 SE 58th St",
+       "url": "https://opendeed.org/property/4139500420"
+      },
+      "date": {
+       "v": "2026-10-01",
+       "fmt": "date"
+      },
+      "price": 3075000.0,
+      "sqft": 5120,
+      "built": 1998,
+      "ppsf": 600.59,
+      "appr": 2770000.0,
+      "ratio": 1.1101
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "4651 171st Ave SE",
+       "url": "https://opendeed.org/property/8965500180"
+      },
+      "date": {
+       "v": "2026-09-25",
+       "fmt": "date"
+      },
+      "price": 2250000.0,
+      "sqft": 3710,
+      "built": 1991,
+      "ppsf": 606.47,
+      "appr": 2109000.0,
+      "ratio": 1.0669
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "11715 SE 61st Pl",
+       "url": "https://opendeed.org/property/1999600070"
+      },
+      "date": {
+       "v": "2026-09-22",
+       "fmt": "date"
+      },
+      "price": 1475000.0,
+      "sqft": 2410,
+      "built": 1989,
+      "ppsf": 612.03,
+      "appr": 1674000.0,
+      "ratio": 0.8811
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "11707 SE 65th St",
+       "url": "https://opendeed.org/property/6067900410"
+      },
+      "date": {
+       "v": "2026-10-06",
+       "fmt": "date"
+      },
+      "price": 1100000.0,
+      "sqft": 1730,
+      "built": 1977,
+      "ppsf": 635.84,
+      "appr": 1135000.0,
+      "ratio": 0.9692
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "3739 139th Ave SE",
+       "url": "https://opendeed.org/property/2206500445"
+      },
+      "date": {
+       "v": "2026-09-17",
+       "fmt": "date"
+      },
+      "price": 2800000.0,
+      "sqft": 4320,
+      "built": 2025,
+      "ppsf": 648.15,
+      "appr": 3081000.0,
+      "ratio": 0.9088
+     }
+    },
+    {
+     "highlight": true,
+     "cells": {
+      "addr": {
+       "v": "4282 131st Pl SE",
+       "url": "https://opendeed.org/property/1524059007"
+      },
+      "date": {
+       "v": "2026-10-06",
+       "fmt": "date"
+      },
+      "price": 2721000.0,
+      "sqft": 3620,
+      "built": 2015,
+      "ppsf": 751.66,
+      "appr": 2733000.0,
+      "ratio": 0.9956
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "14716 SE 39th St",
+       "url": "https://opendeed.org/property/2205500170"
+      },
+      "date": {
+       "v": "2026-09-30",
+       "fmt": "date"
+      },
+      "price": 1900000.0,
+      "sqft": 2330,
+      "built": 1955,
+      "ppsf": 815.45,
+      "appr": 1677000.0,
+      "ratio": 1.133
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "4342 Somerset Blvd SE",
+       "url": "https://opendeed.org/property/7855000150"
+      },
+      "date": {
+       "v": "2026-09-29",
+       "fmt": "date"
+      },
+      "price": 1995000.0,
+      "sqft": 2020,
+      "built": 1960,
+      "ppsf": 987.62,
+      "appr": 2038000.0,
+      "ratio": 0.9789
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "87 Cascade Ky",
+       "url": "https://opendeed.org/property/6072800190"
+      },
+      "date": {
+       "v": "2026-09-21",
+       "fmt": "date"
+      },
+      "price": 3400000.0,
+      "sqft": 3170,
+      "built": 1962,
+      "ppsf": 1072.56,
+      "appr": 4321000.0,
+      "ratio": 0.7869
+     }
+    }
+   ],
+   "note": "Sorted by price per square foot. The highlighted row is the subject. Addresses link to each parcel's OpenDeed page."
+  },
+  {
+   "id": "context",
+   "type": "facts",
+   "sources": [
+    "wa_ospi",
+    "acs",
+    "lodes",
+    "transit"
+   ],
+   "title": "Bellevue context: about 70% of tested students met the state math standard in 2025–26",
+   "groups": [
+    {
+     "heading": "Public schools, city level",
+     "rows": [
+      {
+       "label": "Math proficiency",
+       "period": "OSPI Smarter Balanced, 2025–26",
+       "value": {
+        "v": 69.61,
+        "fmt": "pct",
+        "lineage_id": "12af26e2-9676-40eb-a77a-fc1d7642a1a2"
+       }
+      },
+      {
+       "label": "English language arts proficiency",
+       "period": "OSPI Smarter Balanced, 2025–26",
+       "value": {
+        "v": 73.43,
+        "fmt": "pct",
+        "lineage_id": "8c956c8b-0dcd-4d04-8156-a51fb480eb24"
+       }
+      }
+     ]
+    },
+    {
+     "heading": "Households",
+     "rows": [
+      {
+       "label": "Median household income",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 165576.0,
+        "fmt": "usd",
+        "lineage_id": "f9a8be95-21fb-4075-aaf4-30e4ec4b2e61"
+       }
+      },
+      {
+       "label": "Households earning $200k or more",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 41.88,
+        "fmt": "pct",
+        "lineage_id": "0456aed6-2176-4ff8-a590-728976cee69e"
+       }
+      },
+      {
+       "label": "Median gross rent, monthly",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 2572.0,
+        "fmt": "usd",
+        "lineage_id": "3d30e936-f6a0-485f-b836-798e3aa9e044"
+       }
+      },
+      {
+       "label": "Gross rent yield",
+       "period": "ACS 2020–24, before costs",
+       "value": {
+        "v": 2.3,
+        "fmt": "pct",
+        "lineage_id": "ba635867-4c9d-4fc1-afca-aa187058b32b"
+       }
+      }
+     ]
+    },
+    {
+     "heading": "Supply and access",
+     "rows": [
+      {
+       "label": "Housing vacancy rate",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 6.13,
+        "fmt": "pct",
+        "lineage_id": "c924bf50-7dd3-40ec-a25f-2cc439d78104"
+       }
+      },
+      {
+       "label": "Jobs located in the city",
+       "period": "LEHD LODES8, 2024",
+       "value": {
+        "v": 159641.0,
+        "fmt": "int",
+        "lineage_id": "c49241dd-d764-431f-b56a-3047943a4f02"
+       }
+      },
+      {
+       "label": "Resident population",
+       "period": "2024",
+       "value": {
+        "v": 154377.0,
+        "fmt": "int",
+        "lineage_id": "a1c155f4-3b39-497d-8576-e861c6d52083"
+       }
+      },
+      {
+       "label": "Sound Transit stops",
+       "period": "GTFS, Q4 2026",
+       "value": {
+        "v": 48.0,
+        "fmt": "int",
+        "lineage_id": "aaea2408-dbec-4d97-9e92-4864386dcd77"
+       }
+      }
+     ]
+    }
+   ],
+   "note": "School figures describe the primary district serving Bellevue. Confirm this parcel's assigned schools with the district."
+  },
+  {
+   "id": "gaps",
+   "type": "gaps",
+   "title": "What this report does not establish",
+   "items": [
+    {
+     "what": "Condition and renovations",
+     "why": "Interior condition, remodels and defects are not in the public record. An inspection is the only check."
+    },
+    {
+     "what": "Sale terms",
+     "why": "The recorded price does not show seller credits, concessions or included personal property."
+    },
+    {
+     "what": "Assigned schools",
+     "why": "OSPI scores are city-level. Attendance boundaries come from the school district."
+    },
+    {
+     "what": "Property tax bill",
+     "why": "The assessor's appraisal is not the tax owed; levy rates are not in this dataset."
+    },
+    {
+     "what": "A longer market window",
+     "why": "The comparison uses 14 sales over three weeks. A different window can move the median."
+    },
+    {
+     "what": "Ownership",
+     "why": "Owner names are excluded from OpenDeed under WA RCW 42.56.070(9)."
+    }
+   ]
+  }
+ ]
+}

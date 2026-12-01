@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en" data-theme="plat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="opendeed-report-artifact">
+<title>4282 131st Pl SE, Bellevue — A public-record check of the October 6, 2026 sale</title>
+<style>
+/* OpenDeed report deck: "plat sheet" design system.
+   Tokens only in :root / [data-theme]. Components below must use variables, never hex. */
+:root, [data-theme="plat"] {
+  --paper: #F4F5F2; --ink: #22262A; --ink-2: #545B62; --ink-3: #868C91;
+  --rule: #C6CAC3; --rule-strong: #22262A; --field: #E8EAE5;
+  --accent: #2C6A55; --accent-ink: #1F5141; --flag: #A4412D; --flag-field: #F2E3DE;
+}
+[data-theme="diazo"] {
+  --paper: #FFFFFF; --ink: #1E2B48; --ink-2: #4A5672; --ink-3: #8790A6;
+  --rule: #CDD3E0; --rule-strong: #1E2B48; --field: #EEF1F7;
+  --accent: #2F55A4; --accent-ink: #23427F; --flag: #A65A17; --flag-field: #F6EBDD;
+}
+[data-theme="projector"] {
+  --paper: #23272B; --ink: #ECEAE4; --ink-2: #B4B6B3; --ink-3: #82868A;
+  --rule: #444A50; --rule-strong: #ECEAE4; --field: #2D3237;
+  --accent: #8DC2AA; --accent-ink: #A9D6C1; --flag: #E59B62; --flag-field: #3A3029;
+}
+:root {
+  --serif: "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style", "Source Han Serif SC",
+    "Noto Serif CJK SC", "Songti SC", Cambria, Georgia, serif;
+  --sans: "Avenir Next", "Avenir", "Seravek", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    "Helvetica Neue", Arial, sans-serif;
+  --stage-w: 1920px; --stage-h: 1080px; --pad-x: 112px; --pad-top: 88px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--paper); color: var(--ink); }
+body { font-family: var(--serif); -webkit-font-smoothing: antialiased; overflow: hidden; }
+body.mode-scroll { overflow-y: auto; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- stage & frames ---------- */
+.deck { position: relative; width: 100vw; height: 100vh; }
+.frame { position: absolute; inset: 0; display: grid; place-items: center;
+  visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.frame.active { visibility: visible; opacity: 1; pointer-events: auto; }
+.sheet { width: var(--stage-w); height: var(--stage-h); flex: none; position: relative;
+  transform: scale(var(--s, 1)); transform-origin: center center; background: var(--paper);
+  padding: var(--pad-top) var(--pad-x) 0; display: flex; flex-direction: column; overflow: hidden; }
+.mode-scroll .deck { height: auto; }
+.mode-scroll .frame { position: relative; visibility: visible; opacity: 1; pointer-events: auto;
+  height: calc(var(--stage-h) * var(--s)); overflow: hidden; border-bottom: 1px solid var(--rule); }
+.mode-scroll .sheet { transform-origin: top center; position: absolute; top: 0; left: 50%; margin-left: calc(var(--stage-w) / -2); }
+
+/* ---------- sheet anatomy ---------- */
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 64px;
+  padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.sheet-title { font-size: 54px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; max-width: 1360px; }
+.sheet-body { flex: 1; min-height: 0; padding: 44px 0 36px; display: flex; flex-direction: column; gap: 28px; }
+.sheet-note { font-family: var(--sans); font-size: 19px; line-height: 1.45; color: var(--ink-2); max-width: 1500px; }
+.sheet-note.warn { color: var(--flag); }
+
+/* title block: real drawing-sheet title block, each cell is labelled information */
+.titleblock { display: grid; grid-template-columns: 280px 1fr 1fr 1.4fr 240px; margin: 0 calc(-1 * var(--pad-x));
+  border-top: 1.5px solid var(--rule-strong); font-family: var(--sans); height: 92px; flex: none; }
+.tb-cell { padding: 14px 24px; border-left: 1px solid var(--rule); display: flex; flex-direction: column;
+  justify-content: center; gap: 4px; min-width: 0; }
+.tb-cell:first-child { border-left: 0; padding-left: var(--pad-x); }
+.tb-cell:last-child { padding-right: var(--pad-x); }
+.tb-label { font-size: 14px; color: var(--ink-3); }
+.tb-value { font-size: 18px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-mark { font-family: var(--serif); font-size: 24px; font-weight: 600; }
+.demo-band { position: absolute; top: 0; left: 0; right: 0; height: 36px; background: var(--flag);
+  color: var(--paper); font: 600 17px/36px var(--sans); text-align: center; }
+
+/* ---------- cover ---------- */
+.cover { display: grid; grid-template-columns: 1.55fr 1fr; gap: 96px; flex: 1; padding: 40px 0 56px; align-items: end; }
+.cover-title { font-size: 112px; line-height: 1.0; font-weight: 600; letter-spacing: -0.02em; }
+.cover-sub { font-size: 34px; line-height: 1.3; color: var(--ink-2); margin-top: 28px; max-width: 980px; }
+.cover-summary { font-size: 26px; line-height: 1.5; margin-top: 48px; max-width: 980px; }
+.cover-coords { font-family: var(--sans); font-size: 17px; color: var(--ink-3); margin-top: 40px; }
+
+/* ---------- register (label/value list, assessor-card style) ---------- */
+.register { font-family: var(--sans); width: 100%; border-collapse: collapse; }
+.register-group + .register-group { margin-top: 28px; }
+.columns > .register-group + .register-group { margin-top: 0; }
+.register-heading { font-family: var(--serif); font-size: 26px; font-weight: 600; padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong); }
+.register-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.register-label { font-size: 21px; color: var(--ink-2); }
+.register-label small { display: block; font-size: 15px; color: var(--ink-3); margin-top: 2px; }
+.register-value { font-size: 25px; text-align: right; }
+.columns { display: grid; gap: 80px; flex: 1; min-height: 0; align-content: start; }
+.columns.c2 { grid-template-columns: 1fr 1fr; }
+.columns.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ---------- finding ---------- */
+.statement { font-size: 60px; line-height: 1.18; font-weight: 500; max-width: 1500px; letter-spacing: -0.01em; }
+.ledger { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1.5px solid var(--rule-strong); margin-top: auto; }
+.ledger-item { padding: 24px 40px 0 0; }
+.ledger-item + .ledger-item { padding-left: 40px; border-left: 1px solid var(--rule); }
+.ledger-value { font-size: 64px; line-height: 1.05; font-weight: 500; }
+.ledger-label { font-family: var(--sans); font-size: 21px; color: var(--ink); margin-top: 12px; }
+.ledger-detail { font-family: var(--sans); font-size: 17px; color: var(--ink-2); margin-top: 6px; line-height: 1.4; }
+
+/* ---------- tables ---------- */
+.tbl { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 20px; }
+.tbl th { font-weight: 600; font-size: 16px; color: var(--ink-2); text-align: left; padding: 0 16px 10px;
+  border-bottom: 1.5px solid var(--rule-strong); vertical-align: bottom; }
+.tbl td { padding: 10px 16px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.tbl th:first-child, .tbl td:first-child { padding-left: 0; }
+.tbl .r { text-align: right; }
+.tbl tr.hl td { background: var(--field); font-weight: 600; }
+.tbl tr.flagged td { color: var(--ink-2); }
+.tbl tr.flagged td.flag-cell { color: var(--flag); }
+.tbl tfoot td { border-bottom: 0; border-top: 1.5px solid var(--rule-strong); font-weight: 600; }
+.tbl.dense { font-size: 18px; } .tbl.dense td { padding: 7px 14px; }
+.na { color: var(--ink-3); }
+.fn { font-size: .7em; vertical-align: super; color: var(--ink-3); margin-left: 2px; }
+
+/* ---------- charts (SVG) ---------- */
+.chart { width: 100%; flex: 1; min-height: 0; }
+.chart text { font-family: var(--sans); fill: var(--ink-2); }
+.chart .axis { stroke: var(--rule-strong); stroke-width: 1.5; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .dot { fill: var(--paper); stroke: var(--ink-2); stroke-width: 2; }
+.chart .m-subject { stroke: var(--accent); stroke-width: 4; }
+.chart .m-asking { stroke: var(--flag); stroke-width: 3; }
+.chart .m-appraisal, .chart .m-reference { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.chart .lbl-strong { fill: var(--ink); font-weight: 600; }
+.chart .lbl-accent { fill: var(--accent-ink); font-weight: 600; }
+.chart .lbl-flag { fill: var(--flag); font-weight: 600; }
+.chart .bar-land { fill: var(--ink-3); } .chart .bar-impr { fill: var(--accent); }
+.chart .series { fill: none; stroke: var(--ink-3); stroke-width: 3; }
+.chart .series.hl { stroke: var(--accent); stroke-width: 5; }
+.legend { display: flex; gap: 36px; font-family: var(--sans); font-size: 18px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 26px; height: 12px; margin-right: 10px; vertical-align: middle; }
+
+/* ---------- comparison, gaps, prose, sources ---------- */
+.better { color: var(--accent-ink); font-weight: 600; }
+.gap-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; font-family: var(--sans); }
+.gap-item { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.gap-what { font-family: var(--serif); font-size: 27px; font-weight: 600; }
+.gap-why { font-size: 19px; color: var(--ink-2); margin-top: 8px; line-height: 1.45; }
+.prose { display: grid; grid-template-columns: 1.4fr 1fr; gap: 96px; }
+.prose p { font-size: 28px; line-height: 1.55; max-width: 980px; }
+.prose p + p { margin-top: 24px; }
+.aside { font-family: var(--sans); font-size: 20px; line-height: 1.5; color: var(--ink-2);
+  border-left: 3px solid var(--accent); padding-left: 28px; align-self: start; }
+.src-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; font-family: var(--sans); min-height: 0; }
+.src-item { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 18px; line-height: 1.4; }
+.src-item b { font-weight: 600; } .src-item .meta { color: var(--ink-3); font-size: 15px; }
+.caveat-list { list-style: none; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+.caveat-list li { padding: 7px 0 7px 22px; position: relative; }
+.caveat-list li::before { content: ""; position: absolute; left: 0; top: 17px; width: 9px; height: 1.5px; background: var(--ink-3); }
+.lineage { font-size: 14px; color: var(--ink-3); word-break: break-all; line-height: 1.5; }
+
+/* ---------- navigation chrome (outside the sheet) ---------- */
+.nav { position: fixed; right: 24px; top: 18px; z-index: 10; font: 14px var(--sans); color: var(--ink-3);
+  display: flex; gap: 10px; align-items: center; background: var(--paper); padding: 4px 6px; }
+.nav button { font: inherit; color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule); padding: 5px 12px; cursor: pointer; }
+.nav button:hover { border-color: var(--ink-2); }
+.nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
+
+/* ---------- print: one sheet per page ---------- */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  body { overflow: visible; } .nav { display: none; }
+  .deck { height: auto; }
+  .frame { position: relative !important; visibility: visible !important; opacity: 1 !important;
+    height: 1080px !important; border: 0 !important; break-after: page; }
+  .sheet { transform: none !important; position: static !important; margin: 0 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<main id="deck" class="deck"></main>
+<noscript><p style="padding:40px;font-family:sans-serif">This report needs JavaScript to draw its sheets. The raw data is embedded in this file as JSON.</p></noscript>
+<script type="application/json" id="opendeed-report">
+{
+ "schema": "opendeed.report/v1",
+ "meta": {
+  "kind": "property_due_diligence",
+  "title": "4282 131st Pl SE, Bellevue",
+  "subtitle": "A public-record check of the October 6, 2026 sale",
+  "subject_ref": "PIN 1524059007",
+  "as_of": "2026-11-30",
+  "theme": "plat",
+  "lang": "en",
+  "is_demo": false,
+  "links": [
+   {
+    "label": "OpenDeed parcel page",
+    "url": "https://opendeed.org/property/1524059007"
+   },
+   {
+    "label": "King County eRealProperty record",
+    "url": "https://blue.kingcounty.com/Assessor/eRealProperty/Detail.aspx?ParcelNbr=1524059007"
+   }
+  ],
+  "caveats": [
+   "Discrete closed sales are never interpolated into continuous price series between transfers.",
+   "Non-arm's-length transfers (gifts, quitclaims, multi-parcel groups) are explicitly flagged.",
+   "Owner names and mailing addresses are excluded (WA RCW 42.56.070(9) privacy minimization).",
+   "Comparable sales are the 15 most recent arm's-length single-family sales in ZCTA 98006 returned by search_recent_sales; the subject's own sale is excluded from the comparison median.",
+   "Appraised value is the King County assessor's valuation, not the property tax owed.",
+   "City values reflect the primary public school district serving that municipality; school district attendance boundaries do not always match city borders 1:1 — verify parcel assignment with the district.",
+   "ACS 5-year values are rolling estimates with margins of error.",
+   "Gross rent yield is a gross median ratio before taxes, insurance, HOA and vacancy; it is not a cap rate."
+  ]
+ },
+ "sources": [
+  {
+   "id": "county_sales",
+   "short_name": "King County Assessor",
+   "name": "King County Real Property Parcels, Appraised Values & Sales (Non-PII)",
+   "publisher": "King County GIS / Department of Assessments",
+   "landing_url": "https://kingcounty.gov/en/dept/assessor/buildings-and-property/property-value-and-information/look-up-property-information",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "wa_ospi",
+   "short_name": "WA OSPI",
+   "name": "Washington State Report Card Assessment Data (Smarter Balanced)",
+   "publisher": "Washington State OSPI",
+   "landing_url": "https://data.wa.gov/education/Report-Card-Assessment-School-Years-2021-22-Throug/9fjj-2374",
+   "license_status": "verified",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "acs",
+   "short_name": "Census ACS",
+   "name": "American Community Survey (ACS) 5-Year Detailed Tables",
+   "publisher": "U.S. Census Bureau",
+   "landing_url": "https://www.census.gov/programs-surveys/acs/data/data-via-api.html",
+   "license_status": "verified",
+   "as_of": "2026-11-29"
+  },
+  {
+   "id": "lodes",
+   "short_name": "Census LEHD",
+   "name": "LEHD Origin-Destination Employment Statistics (LODES8)",
+   "publisher": "U.S. Census Bureau (LEHD)",
+   "landing_url": "https://lehd.ces.census.gov/data/",
+   "license_status": "verified",
+   "as_of": "2026-11-29"
+  },
+  {
+   "id": "transit",
+   "short_name": "Sound Transit",
+   "name": "Sound Transit Open Transit Data (GTFS Rail & Regional)",
+   "publisher": "Sound Transit",
+   "landing_url": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd",
+   "license_status": "verified",
+   "as_of": "2026-11-29"
+  }
+ ],
+ "slides": [
+  {
+   "id": "cover",
+   "type": "cover",
+   "summary": "The home sold for $2,721,000, within 0.5% of its 2027 tax-year appraisal. Per square foot it sold above most recent single-family sales in ZIP 98006; only 3 of the 14 other sales went for more.",
+   "coordinates": "47.5690° N, 122.1642° W",
+   "facts": [
+    {
+     "label": "Parcel number",
+     "value": "1524059007"
+    },
+    {
+     "label": "Property type",
+     "value": "Single Family"
+    },
+    {
+     "label": "Year built",
+     "value": {
+      "v": 2015,
+      "fmt": "year"
+     }
+    },
+    {
+     "label": "Building area, sq ft",
+     "value": 3620
+    }
+   ]
+  },
+  {
+   "id": "finding",
+   "type": "finding",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "What the record says about this sale",
+   "statement": "The sale price sits almost exactly on the county's appraisal, and above what nearby single-family homes sold for per square foot.",
+   "points": [
+    {
+     "value": {
+      "v": 2721000.0,
+      "fmt": "usd"
+     },
+     "label": "Recorded sale price",
+     "detail": "October 6, 2026; qualified as arm's length"
+    },
+    {
+     "value": {
+      "v": 0.9956,
+      "fmt": "ratio"
+     },
+     "label": "Sale price ÷ 2027 appraisal",
+     "detail": "Appraised total $2,733,000; other recent sales: median 0.97×"
+    },
+    {
+     "value": {
+      "v": 751.66,
+      "fmt": "usd_sqft"
+     },
+     "label": "Price per square foot",
+     "detail": "Median of the 14 other sales: $604"
+    }
+   ]
+  },
+  {
+   "id": "price-position",
+   "type": "price_position",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "At $752 per square foot, only 3 of 14 other recent sales in 98006 went for more",
+   "axis_fmt": "usd_sqft",
+   "comps": [
+    {
+     "label": "16036 SE 44th Ct",
+     "v": 532.99
+    },
+    {
+     "label": "11707 SE 65th St",
+     "v": 635.84
+    },
+    {
+     "label": "17120 SE 58th St",
+     "v": 600.59
+    },
+    {
+     "label": "14716 SE 39th St",
+     "v": 815.45
+    },
+    {
+     "label": "4342 Somerset Blvd SE",
+     "v": 987.62
+    },
+    {
+     "label": "5059 116th Ave SE",
+     "v": 501.93
+    },
+    {
+     "label": "4909 122nd Ave SE",
+     "v": 516.86
+    },
+    {
+     "label": "4651 171st Ave SE",
+     "v": 606.47
+    },
+    {
+     "label": "6101 167th Ave SE",
+     "v": 527.89
+    },
+    {
+     "label": "11715 SE 61st Pl",
+     "v": 612.03
+    },
+    {
+     "label": "87 Cascade Ky",
+     "v": 1072.56
+    },
+    {
+     "label": "7123 172nd Ave SE",
+     "v": 561.31
+    },
+    {
+     "label": "3739 139th Ave SE",
+     "v": 648.15
+    },
+    {
+     "label": "20 Cascade Ky",
+     "v": 588.47
+    }
+   ],
+   "median": {
+    "v": 603.53,
+    "label": "Median of 14 other sales, $/sq ft"
+   },
+   "markers": [
+    {
+     "label": "This sale, $/sq ft",
+     "v": 751.66,
+     "kind": "subject"
+    }
+   ],
+   "sample_n": 14,
+   "total_matching": 178,
+   "scope": "Arm's-length single-family sales in ZCTA 98006 recorded September 17 to October 7, 2026, with the subject's own sale removed",
+   "note": "The median is computed from the 14 listed sales. The MCP summary median of $2,195,000 is a sale-price median that includes this home."
+  },
+  {
+   "id": "deed-ledger",
+   "type": "table",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "Three market sales since 2016; three other recorded transfers are not market prices",
+   "flag_label": "Why it is excluded",
+   "columns": [
+    {
+     "key": "date",
+     "label": "Recorded",
+     "fmt": "date"
+    },
+    {
+     "key": "price",
+     "label": "Recorded price",
+     "fmt": "usd"
+    },
+    {
+     "key": "kind",
+     "label": "Treatment",
+     "fmt": "text"
+    },
+    {
+     "key": "rec",
+     "label": "Recording number",
+     "fmt": "text"
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "date": {
+       "v": "2026-10-06",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 2721000.0,
+       "fmt": "usd"
+      },
+      "kind": "Market sale",
+      "rec": "20261009000216"
+     }
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2025-09-10",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 0.0,
+       "fmt": "usd"
+      },
+      "kind": "Not a market price",
+      "rec": "20250915000494"
+     },
+     "flag": "Zero or missing recorded sale price"
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2021-03-04",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 2278000.0,
+       "fmt": "usd"
+      },
+      "kind": "Market sale",
+      "rec": "20210305001455"
+     }
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2016-07-19",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 1700000.0,
+       "fmt": "usd"
+      },
+      "kind": "Market sale",
+      "rec": "20160728001763"
+     }
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2013-04-16",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 655000.0,
+       "fmt": "usd"
+      },
+      "kind": "Not a market price",
+      "rec": "20130418001536"
+     },
+     "flag": "Assessor SaleReason=8"
+    },
+    {
+     "cells": {
+      "date": {
+       "v": "2010-03-19",
+       "fmt": "date"
+      },
+      "price": {
+       "v": 0.0,
+       "fmt": "usd"
+      },
+      "kind": "Not a market price",
+      "rec": "20100323000293"
+     },
+     "flag": "Zero or missing recorded sale price"
+    }
+   ],
+   "note": "Only arm's-length sales are used as prices. $0 and assessor-flagged transfers are shown for completeness and excluded from every comparison."
+  },
+  {
+   "id": "appraisal",
+   "type": "appraisal_history",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "The 2027 appraisal is $1.21M land and $1.53M building; land is 44% of the total",
+   "years": [
+    {
+     "year": 2000,
+     "land": 80000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2001,
+     "land": 145000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2002,
+     "land": 159000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2003,
+     "land": 172000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2004,
+     "land": 178000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2005,
+     "land": 181000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2006,
+     "land": 195000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2007,
+     "land": 388000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2008,
+     "land": 446000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2009,
+     "land": 503000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2010,
+     "land": 417000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2011,
+     "land": 417000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2012,
+     "land": 417000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2013,
+     "land": 357000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2014,
+     "land": 208000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2015,
+     "land": 367000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2016,
+     "land": 392000.0,
+     "improvement": 0.0
+    },
+    {
+     "year": 2017,
+     "land": 428000.0,
+     "improvement": 766000.0
+    },
+    {
+     "year": 2018,
+     "land": 479000.0,
+     "improvement": 856000.0
+    },
+    {
+     "year": 2019,
+     "land": 570000.0,
+     "improvement": 1312000.0
+    },
+    {
+     "year": 2020,
+     "land": 541000.0,
+     "improvement": 1234000.0
+    },
+    {
+     "year": 2021,
+     "land": 557000.0,
+     "improvement": 1271000.0
+    },
+    {
+     "year": 2022,
+     "land": 818000.0,
+     "improvement": 1230000.0
+    },
+    {
+     "year": 2023,
+     "land": 1169000.0,
+     "improvement": 1715000.0
+    },
+    {
+     "year": 2024,
+     "land": 967000.0,
+     "improvement": 1435000.0
+    },
+    {
+     "year": 2025,
+     "land": 1063000.0,
+     "improvement": 1245000.0
+    },
+    {
+     "year": 2026,
+     "land": 1148000.0,
+     "improvement": 1751000.0
+    },
+    {
+     "year": 2027,
+     "land": 1205000.0,
+     "improvement": 1528000.0
+    }
+   ],
+   "note": "Assessor appraised value by tax year, not tax owed. Improvement value is recorded as $0 through tax year 2016."
+  },
+  {
+   "id": "comps",
+   "type": "table",
+   "sources": [
+    "county_sales"
+   ],
+   "title": "Other recent sales closed at a median 0.97× their 2027 appraisal; this one closed at 1.00×",
+   "columns": [
+    {
+     "key": "addr",
+     "label": "Address",
+     "fmt": "text"
+    },
+    {
+     "key": "date",
+     "label": "Sold",
+     "fmt": "date"
+    },
+    {
+     "key": "price",
+     "label": "Sale price",
+     "fmt": "usd"
+    },
+    {
+     "key": "sqft",
+     "label": "Sq ft",
+     "fmt": "int"
+    },
+    {
+     "key": "built",
+     "label": "Built",
+     "fmt": "year"
+    },
+    {
+     "key": "ppsf",
+     "label": "$/sq ft",
+     "fmt": "usd_sqft"
+    },
+    {
+     "key": "appr",
+     "label": "2027 appraisal",
+     "fmt": "usd"
+    },
+    {
+     "key": "ratio",
+     "label": "Sale ÷ appraisal",
+     "fmt": "ratio"
+    }
+   ],
+   "rows": [
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "5059 116th Ave SE",
+       "url": "https://opendeed.org/property/6071000070"
+      },
+      "date": {
+       "v": "2026-09-29",
+       "fmt": "date"
+      },
+      "price": 1300000.0,
+      "sqft": 2590,
+      "built": 1958,
+      "ppsf": 501.93,
+      "appr": 1362000.0,
+      "ratio": 0.9545
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "4909 122nd Ave SE",
+       "url": "https://opendeed.org/property/6072400410"
+      },
+      "date": {
+       "v": "2026-09-26",
+       "fmt": "date"
+      },
+      "price": 1318000.0,
+      "sqft": 2550,
+      "built": 1972,
+      "ppsf": 516.86,
+      "appr": 1333000.0,
+      "ratio": 0.9887
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "6101 167th Ave SE",
+       "url": "https://opendeed.org/property/8665100080"
+      },
+      "date": {
+       "v": "2026-09-22",
+       "fmt": "date"
+      },
+      "price": 2555000.0,
+      "sqft": 4840,
+      "built": 2012,
+      "ppsf": 527.89,
+      "appr": 2540000.0,
+      "ratio": 1.0059
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "16036 SE 44th Ct",
+       "url": "https://opendeed.org/property/1424059176"
+      },
+      "date": {
+       "v": "2026-10-07",
+       "fmt": "date"
+      },
+      "price": 2100000.0,
+      "sqft": 3940,
+      "built": 2025,
+      "ppsf": 532.99,
+      "appr": 2553000.0,
+      "ratio": 0.8226
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "7123 172nd Ave SE",
+       "url": "https://opendeed.org/property/0715010520"
+      },
+      "date": {
+       "v": "2026-09-21",
+       "fmt": "date"
+      },
+      "price": 3250000.0,
+      "sqft": 5790,
+      "built": 2014,
+      "ppsf": 561.31,
+      "appr": 3081000.0,
+      "ratio": 1.0549
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "20 Cascade Ky",
+       "url": "https://opendeed.org/property/6065300100"
+      },
+      "date": {
+       "v": "2026-09-17",
+       "fmt": "date"
+      },
+      "price": 2195000.0,
+      "sqft": 3730,
+      "built": 1974,
+      "ppsf": 588.47,
+      "appr": 2646000.0,
+      "ratio": 0.8296
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "17120 SE 58th St",
+       "url": "https://opendeed.org/property/4139500420"
+      },
+      "date": {
+       "v": "2026-10-01",
+       "fmt": "date"
+      },
+      "price": 3075000.0,
+      "sqft": 5120,
+      "built": 1998,
+      "ppsf": 600.59,
+      "appr": 2770000.0,
+      "ratio": 1.1101
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "4651 171st Ave SE",
+       "url": "https://opendeed.org/property/8965500180"
+      },
+      "date": {
+       "v": "2026-09-25",
+       "fmt": "date"
+      },
+      "price": 2250000.0,
+      "sqft": 3710,
+      "built": 1991,
+      "ppsf": 606.47,
+      "appr": 2109000.0,
+      "ratio": 1.0669
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "11715 SE 61st Pl",
+       "url": "https://opendeed.org/property/1999600070"
+      },
+      "date": {
+       "v": "2026-09-22",
+       "fmt": "date"
+      },
+      "price": 1475000.0,
+      "sqft": 2410,
+      "built": 1989,
+      "ppsf": 612.03,
+      "appr": 1674000.0,
+      "ratio": 0.8811
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "11707 SE 65th St",
+       "url": "https://opendeed.org/property/6067900410"
+      },
+      "date": {
+       "v": "2026-10-06",
+       "fmt": "date"
+      },
+      "price": 1100000.0,
+      "sqft": 1730,
+      "built": 1977,
+      "ppsf": 635.84,
+      "appr": 1135000.0,
+      "ratio": 0.9692
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "3739 139th Ave SE",
+       "url": "https://opendeed.org/property/2206500445"
+      },
+      "date": {
+       "v": "2026-09-17",
+       "fmt": "date"
+      },
+      "price": 2800000.0,
+      "sqft": 4320,
+      "built": 2025,
+      "ppsf": 648.15,
+      "appr": 3081000.0,
+      "ratio": 0.9088
+     }
+    },
+    {
+     "highlight": true,
+     "cells": {
+      "addr": {
+       "v": "4282 131st Pl SE",
+       "url": "https://opendeed.org/property/1524059007"
+      },
+      "date": {
+       "v": "2026-10-06",
+       "fmt": "date"
+      },
+      "price": 2721000.0,
+      "sqft": 3620,
+      "built": 2015,
+      "ppsf": 751.66,
+      "appr": 2733000.0,
+      "ratio": 0.9956
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "14716 SE 39th St",
+       "url": "https://opendeed.org/property/2205500170"
+      },
+      "date": {
+       "v": "2026-09-30",
+       "fmt": "date"
+      },
+      "price": 1900000.0,
+      "sqft": 2330,
+      "built": 1955,
+      "ppsf": 815.45,
+      "appr": 1677000.0,
+      "ratio": 1.133
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "4342 Somerset Blvd SE",
+       "url": "https://opendeed.org/property/7855000150"
+      },
+      "date": {
+       "v": "2026-09-29",
+       "fmt": "date"
+      },
+      "price": 1995000.0,
+      "sqft": 2020,
+      "built": 1960,
+      "ppsf": 987.62,
+      "appr": 2038000.0,
+      "ratio": 0.9789
+     }
+    },
+    {
+     "highlight": false,
+     "cells": {
+      "addr": {
+       "v": "87 Cascade Ky",
+       "url": "https://opendeed.org/property/6072800190"
+      },
+      "date": {
+       "v": "2026-09-21",
+       "fmt": "date"
+      },
+      "price": 3400000.0,
+      "sqft": 3170,
+      "built": 1962,
+      "ppsf": 1072.56,
+      "appr": 4321000.0,
+      "ratio": 0.7869
+     }
+    }
+   ],
+   "note": "Sorted by price per square foot. The highlighted row is the subject. Addresses link to each parcel's OpenDeed page."
+  },
+  {
+   "id": "context",
+   "type": "facts",
+   "sources": [
+    "wa_ospi",
+    "acs",
+    "lodes",
+    "transit"
+   ],
+   "title": "Bellevue context: about 70% of tested students met the state math standard in 2025–26",
+   "groups": [
+    {
+     "heading": "Public schools, city level",
+     "rows": [
+      {
+       "label": "Math proficiency",
+       "period": "OSPI Smarter Balanced, 2025–26",
+       "value": {
+        "v": 69.61,
+        "fmt": "pct",
+        "lineage_id": "12af26e2-9676-40eb-a77a-fc1d7642a1a2"
+       }
+      },
+      {
+       "label": "English language arts proficiency",
+       "period": "OSPI Smarter Balanced, 2025–26",
+       "value": {
+        "v": 73.43,
+        "fmt": "pct",
+        "lineage_id": "8c956c8b-0dcd-4d04-8156-a51fb480eb24"
+       }
+      }
+     ]
+    },
+    {
+     "heading": "Households",
+     "rows": [
+      {
+       "label": "Median household income",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 165576.0,
+        "fmt": "usd",
+        "lineage_id": "f9a8be95-21fb-4075-aaf4-30e4ec4b2e61"
+       }
+      },
+      {
+       "label": "Households earning $200k or more",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 41.88,
+        "fmt": "pct",
+        "lineage_id": "0456aed6-2176-4ff8-a590-728976cee69e"
+       }
+      },
+      {
+       "label": "Median gross rent, monthly",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 2572.0,
+        "fmt": "usd",
+        "lineage_id": "3d30e936-f6a0-485f-b836-798e3aa9e044"
+       }
+      },
+      {
+       "label": "Gross rent yield",
+       "period": "ACS 2020–24, before costs",
+       "value": {
+        "v": 2.3,
+        "fmt": "pct",
+        "lineage_id": "ba635867-4c9d-4fc1-afca-aa187058b32b"
+       }
+      }
+     ]
+    },
+    {
+     "heading": "Supply and access",
+     "rows": [
+      {
+       "label": "Housing vacancy rate",
+       "period": "ACS 2020–24",
+       "value": {
+        "v": 6.13,
+        "fmt": "pct",
+        "lineage_id": "c924bf50-7dd3-40ec-a25f-2cc439d78104"
+       }
+      },
+      {
+       "label": "Jobs located in the city",
+       "period": "LEHD LODES8, 2024",
+       "value": {
+        "v": 159641.0,
+        "fmt": "int",
+        "lineage_id": "c49241dd-d764-431f-b56a-3047943a4f02"
+       }
+      },
+      {
+       "label": "Resident population",
+       "period": "2024",
+       "value": {
+        "v": 154377.0,
+        "fmt": "int",
+        "lineage_id": "a1c155f4-3b39-497d-8576-e861c6d52083"
+       }
+      },
+      {
+       "label": "Sound Transit stops",
+       "period": "GTFS, Q4 2026",
+       "value": {
+        "v": 48.0,
+        "fmt": "int",
+        "lineage_id": "aaea2408-dbec-4d97-9e92-4864386dcd77"
+       }
+      }
+     ]
+    }
+   ],
+   "note": "School figures describe the primary district serving Bellevue. Confirm this parcel's assigned schools with the district."
+  },
+  {
+   "id": "gaps",
+   "type": "gaps",
+   "title": "What this report does not establish",
+   "items": [
+    {
+     "what": "Condition and renovations",
+     "why": "Interior condition, remodels and defects are not in the public record. An inspection is the only check."
+    },
+    {
+     "what": "Sale terms",
+     "why": "The recorded price does not show seller credits, concessions or included personal property."
+    },
+    {
+     "what": "Assigned schools",
+     "why": "OSPI scores are city-level. Attendance boundaries come from the school district."
+    },
+    {
+     "what": "Property tax bill",
+     "why": "The assessor's appraisal is not the tax owed; levy rates are not in this dataset."
+    },
+    {
+     "what": "A longer market window",
+     "why": "The comparison uses 14 sales over three weeks. A different window can move the median."
+    },
+    {
+     "what": "Ownership",
+     "why": "Owner names are excluded from OpenDeed under WA RCW 42.56.070(9)."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+/* deck-format.js: DOM builder, number/date formatting, i18n. Pure helpers, no data access. */
+(function (OD) {
+  "use strict";
+
+  /** Create an element. Text is always set via textContent (never innerHTML). */
+  OD.h = function h(tag, attrs, children) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (attrs[k] === null || attrs[k] === undefined || attrs[k] === false) return;
+      if (k === "text") el.textContent = attrs[k];
+      else if (k === "cls") el.className = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    });
+    [].concat(children || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return el;
+  };
+
+  OD.svg = function svg(tag, attrs, text) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+
+  var STR = {
+    en: { sheet: "Sheet", of: "of", subject: "Subject", asOf: "Data as of", source: "Source",
+      na: "N/A", median: "Median", sources: "Sources and verification", caveats: "Caveats",
+      lineage: "Lineage IDs", verify: "Verify directly", land: "Land", impr: "Improvements",
+      prev: "Previous", next: "Next", read: "Reading view", present: "Sheet view",
+      license: "License", retrieved: "Retrieved", demo: "Demo data, not for decisions",
+      salesShown: "sales shown", matching: "matching", none: "None reported" },
+    zh: { sheet: "图纸", of: "/", subject: "研究对象", asOf: "数据截至", source: "来源",
+      na: "N/A", median: "中位数", sources: "数据来源与核验", caveats: "统计说明",
+      lineage: "数据血缘 ID", verify: "直接核验", land: "土地", impr: "建筑",
+      prev: "上一页", next: "下一页", read: "阅读视图", present: "翻页视图",
+      license: "许可", retrieved: "获取时间", demo: "演示数据，不可用于决策",
+      salesShown: "笔成交", matching: "笔符合条件", none: "无" }
+  };
+  OD.lang = "en";
+  OD.t = function (key) { return (STR[OD.lang] || STR.en)[key] || STR.en[key] || key; };
+
+  function locale() { return OD.lang === "zh" ? "zh-CN" : "en-US"; }
+  function fixed(n, d) {
+    return n.toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function signed(n, d, suffix) { return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + fixed(Math.abs(n), d) + suffix; }
+  function compactUsd(n) {
+    var a = Math.abs(n);
+    if (a >= 1e9) return "$" + fixed(n / 1e9, 2) + "B";
+    if (a >= 1e6) return "$" + fixed(n / 1e6, 2) + "M";
+    if (a >= 1e3) return "$" + fixed(n / 1e3, 0) + "K";
+    return "$" + fixed(n, 0);
+  }
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function date(iso) {
+    var p = String(iso).slice(0, 10).split("-");
+    if (p.length < 3) return String(iso);
+    if (OD.lang === "zh") return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+    return MONTHS[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0];
+  }
+
+  var FMT = {
+    usd: function (n) { return "$" + fixed(n, 0); },
+    usd_compact: compactUsd,
+    usd_sqft: function (n) { return "$" + fixed(n, 0); },
+    pct: function (n) { return fixed(n, 1) + "%"; },
+    pct_change: function (n) { return signed(n, 1, "%"); },
+    pp: function (n) { return signed(n, 1, " pp"); },
+    int: function (n) { return fixed(n, 0); },
+    dec1: function (n) { return fixed(n, 1); },
+    ratio: function (n) { return fixed(n, 2) + "\u00d7"; },
+    index: function (n) { return fixed(n, 1); },
+    year: function (n) { return String(n); },
+    date: date,
+    text: function (s) { return String(s); }
+  };
+  OD.formats = Object.keys(FMT);
+  OD.fmtDate = date;
+
+  /** Normalise a cell into {v, fmt, na, lineage}. */
+  OD.cell = function (raw, fmt) {
+    if (raw !== null && typeof raw === "object" && !Array.isArray(raw)) {
+      return { v: raw.v, fmt: raw.fmt || fmt || "text", na: raw.na, lineage: raw.lineage_id };
+    }
+    return { v: raw, fmt: fmt || (typeof raw === "number" ? "int" : "text"), na: null, lineage: null };
+  };
+
+  /** Format a value; null renders as N/A with a footnote collected on ctx. */
+  OD.value = function (raw, fmt, ctx) {
+    var c = OD.cell(raw, fmt);
+    if (c.lineage && ctx) ctx.lineage.push(c.lineage);
+    if (c.v === null || c.v === undefined || c.v === "") {
+      var span = OD.h("span", { cls: "na", text: OD.t("na") });
+      if (c.na && ctx) {
+        var n = ctx.footnote(c.na);
+        span.appendChild(OD.h("span", { cls: "fn", text: String(n) }));
+      }
+      return span;
+    }
+    var f = FMT[c.fmt] || FMT.text;
+    return OD.h("span", { cls: c.fmt === "text" ? null : "num", text: f(c.v) });
+  };
+
+  OD.fmt = function (v, fmt) { return (FMT[fmt] || FMT.text)(v); };
+})(window.OD = window.OD || {});
+
+/* deck-charts.js: pure SVG chart builders. Charts only plot values given in the report;
+   they never interpolate, smooth, or compute statistics. */
+(function (OD) {
+  "use strict";
+  var S = OD.svg;
+  var W = 1696;
+
+  function niceTicks(lo, hi, count) {
+    var span = hi - lo || Math.abs(hi) || 1;
+    var raw = span / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; })
+      .find(function (s) { return span / s <= count; }) || 10 * mag;
+    var start = Math.floor(lo / step) * step, end = Math.ceil(hi / step) * step;
+    var out = [];
+    for (var t = start; t <= end + step * 1e-9; t += step) out.push(+t.toFixed(10));
+    return out;
+  }
+  function scale(d0, d1, r0, r1) {
+    return function (v) { return d1 === d0 ? (r0 + r1) / 2 : r0 + (v - d0) / (d1 - d0) * (r1 - r0); };
+  }
+  function root(h) { return S("svg", { viewBox: "0 0 " + W + " " + h, class: "chart", preserveAspectRatio: "xMidYMid meet", role: "img" }); }
+  function text(x, y, str, attrs) {
+    var a = Object.assign({ x: x, y: y, "font-size": 18 }, attrs || {});
+    return S("text", a, str);
+  }
+
+  /** Dot strip of comparable sales with labelled reference markers (subject, asking, appraisal). */
+  OD.numberLine = function (spec) {
+    var H = 560, axisY = 420, left = 40, right = W - 40, fmt = spec.axis_fmt || "usd";
+    var comps = (spec.comps || []).filter(function (c) { return typeof c.v === "number"; });
+    var marks = (spec.markers || []).filter(function (m) { return typeof m.v === "number"; });
+    var all = comps.map(function (c) { return c.v; }).concat(marks.map(function (m) { return m.v; }));
+    if (spec.median && typeof spec.median.v === "number") all.push(spec.median.v);
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.06 || hi * 0.05;
+    var ticks = niceTicks(lo - pad, hi + pad, 6), x = scale(ticks[0], ticks[ticks.length - 1], left, right);
+    var svg = root(H);
+    svg.appendChild(S("line", { x1: left, x2: right, y1: axisY, y2: axisY, class: "axis" }));
+    ticks.forEach(function (t) {
+      svg.appendChild(S("line", { x1: x(t), x2: x(t), y1: axisY, y2: axisY + 10, class: "axis" }));
+      svg.appendChild(text(x(t), axisY + 36, OD.fmt(t, fmt === "usd" ? "usd_compact" : fmt), { "text-anchor": "middle" }));
+    });
+    var rows = [];
+    comps.slice().sort(function (a, b) { return a.v - b.v; }).forEach(function (c) {
+      var cx = x(c.v), r = 0;
+      while (rows[r] !== undefined && cx - rows[r] < 26) r++;
+      rows[r] = cx;
+      var dot = S("circle", { cx: cx, cy: axisY - 22 - r * 26, r: 11, class: "dot" });
+      dot.appendChild(S("title", {}, (c.label ? c.label + ": " : "") + OD.fmt(c.v, fmt)));
+      svg.appendChild(dot);
+    });
+    if (spec.median && typeof spec.median.v === "number") {
+      var mx = x(spec.median.v);
+      var mAnchor = mx > W * 0.78 ? "end" : mx < W * 0.22 ? "start" : "middle";
+      svg.appendChild(S("line", { x1: mx, x2: mx, y1: axisY - 4, y2: axisY + 62, class: "axis" }));
+      svg.appendChild(text(mx, axisY + 92, (spec.median.label || OD.t("median")) + "  " + OD.fmt(spec.median.v, fmt),
+        { "text-anchor": mAnchor, class: "lbl-strong", "font-size": 20 }));
+    }
+    marks.sort(function (a, b) { return a.v - b.v; }).forEach(function (m, i) {
+      var mx = x(m.v), ly = 40 + (i % 3) * 58, kind = m.kind || "reference";
+      var anchor = mx > W * 0.8 ? "end" : mx < W * 0.2 ? "start" : "middle";
+      svg.appendChild(S("line", { x1: mx, x2: mx, y1: ly + 14, y2: axisY, class: "m-" + kind }));
+      var cls = kind === "subject" ? "lbl-accent" : kind === "asking" ? "lbl-flag" : "lbl-strong";
+      svg.appendChild(text(mx, ly, m.label + "  " + OD.fmt(m.v, fmt), { "text-anchor": anchor, class: cls, "font-size": 21 }));
+    });
+    return svg;
+  };
+
+  /** Stacked land + improvement bars per tax year. Missing years leave an empty slot. */
+  OD.stackedBars = function (years) {
+    var H = 600, top = 30, base = 530, left = 110, right = W - 10;
+    var totals = years.map(function (y) { return (y.land || 0) + (y.improvement || 0); });
+    var ticks = niceTicks(0, Math.max.apply(null, totals.concat([1])), 5);
+    var yS = scale(0, ticks[ticks.length - 1], base, top);
+    var slot = (right - left) / years.length, bw = Math.max(6, slot * 0.62);
+    var svg = root(H), every = Math.ceil(years.length / 14);
+    ticks.forEach(function (t) {
+      svg.appendChild(S("line", { x1: left, x2: right, y1: yS(t), y2: yS(t), class: t === 0 ? "axis" : "grid" }));
+      svg.appendChild(text(left - 14, yS(t) + 6, OD.fmt(t, "usd_compact"), { "text-anchor": "end" }));
+    });
+    years.forEach(function (y, i) {
+      var cx = left + slot * i + slot / 2;
+      if (i % every === 0 || i === years.length - 1) {
+        svg.appendChild(text(cx, base + 34, String(y.year), { "text-anchor": "middle" }));
+      }
+      if (typeof y.land !== "number" && typeof y.improvement !== "number") return;
+      var land = y.land || 0, impr = y.improvement || 0;
+      svg.appendChild(S("rect", { x: cx - bw / 2, y: yS(land), width: bw, height: base - yS(land), class: "bar-land" }));
+      if (impr > 0) svg.appendChild(S("rect", { x: cx - bw / 2, y: yS(land + impr), width: bw, height: yS(land) - yS(land + impr), class: "bar-impr" }));
+      var tip = S("title", {}, y.year + ": " + OD.fmt(land + impr, "usd"));
+      svg.lastChild.appendChild(tip);
+    });
+    return svg;
+  };
+
+  function toTime(iso) { var p = String(iso).split("-"); return Date.UTC(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+  var DASH = ["", "10 7", "3 6", "16 6 3 6", "2 4"];
+
+  /** Multi-series line chart. Nulls break the line; no interpolation across gaps. */
+  OD.lineChart = function (spec) {
+    var H = 600, top = 30, base = 530, left = 110, right = W - 300, fmt = spec.value_fmt || "dec1";
+    var pts = [];
+    spec.series.forEach(function (s) { s.points.forEach(function (p) { if (typeof p[1] === "number") pts.push(p); }); });
+    var xs = pts.map(function (p) { return toTime(p[0]); }), ys = pts.map(function (p) { return p[1]; });
+    var yt = niceTicks(Math.min.apply(null, ys), Math.max.apply(null, ys), 5);
+    var x = scale(Math.min.apply(null, xs), Math.max.apply(null, xs), left, right);
+    var y = scale(yt[0], yt[yt.length - 1], base, top), svg = root(H);
+    yt.forEach(function (t) {
+      svg.appendChild(S("line", { x1: left, x2: right, y1: y(t), y2: y(t), class: "grid" }));
+      svg.appendChild(text(left - 14, y(t) + 6, OD.fmt(t, fmt), { "text-anchor": "end" }));
+    });
+    svg.appendChild(S("line", { x1: left, x2: right, y1: base, y2: base, class: "axis" }));
+    var y0 = new Date(Math.min.apply(null, xs)).getUTCFullYear(), y1 = new Date(Math.max.apply(null, xs)).getUTCFullYear();
+    niceTicks(y0, y1, 8).forEach(function (yr) {
+      if (yr < y0 || yr > y1 || yr % 1) return;
+      svg.appendChild(text(x(Date.UTC(yr, 0, 1)), base + 34, String(yr), { "text-anchor": "middle" }));
+    });
+    spec.series.forEach(function (s, i) {
+      var d = "", pen = false, last = null;
+      s.points.forEach(function (p) {
+        if (typeof p[1] !== "number") { pen = false; return; }
+        d += (pen ? "L" : "M") + x(toTime(p[0])).toFixed(1) + " " + y(p[1]).toFixed(1);
+        pen = true; last = p;
+      });
+      var hl = s.name === spec.highlight;
+      svg.appendChild(S("path", { d: d, class: "series" + (hl ? " hl" : ""), "stroke-dasharray": hl ? "" : DASH[i % DASH.length] }));
+      if (last) {
+        svg.appendChild(text(x(toTime(last[0])) + 16, y(last[1]) + 6, s.name + "  " + OD.fmt(last[1], fmt),
+          { class: hl ? "lbl-accent" : "lbl-strong", "font-size": 19 }));
+      }
+    });
+    return svg;
+  };
+})(window.OD = window.OD || {});
+
+/* deck-slides.js: one renderer per slide type. Each returns the sheet body content. */
+(function (OD) {
+  "use strict";
+  var h = OD.h;
+
+  function register(group, ctx) {
+    var rows = (group.rows || []).map(function (r) {
+      var label = h("div", { cls: "register-label" }, [r.label, r.period ? h("small", { text: r.period }) : null]);
+      return h("div", { cls: "register-row" }, [label, h("div", { cls: "register-value" }, [OD.value(r.value, r.fmt, ctx)])]);
+    });
+    return h("div", { cls: "register-group" }, [group.heading ? h("div", { cls: "register-heading", text: group.heading }) : null].concat(rows));
+  }
+
+  function legend(items) {
+    return h("div", { cls: "legend" }, items.map(function (it) {
+      return h("span", {}, [h("i", { style: "background:var(" + it[1] + ")" }), it[0]]);
+    }));
+  }
+
+  var R = {};
+
+  R.cover = function (s, ctx) {
+    var m = ctx.report.meta;
+    var left = h("div", {}, [
+      h("h1", { cls: "cover-title", text: m.title }),
+      m.subtitle ? h("p", { cls: "cover-sub", text: m.subtitle }) : null,
+      s.summary ? h("p", { cls: "cover-summary", text: s.summary }) : null,
+      s.coordinates ? h("p", { cls: "cover-coords num", text: s.coordinates }) : null
+    ]);
+    var right = s.facts ? register({ rows: s.facts }, ctx) : h("div");
+    return h("div", { cls: "cover" }, [left, right]);
+  };
+
+  R.finding = function (s, ctx) {
+    var items = (s.points || []).map(function (p) {
+      return h("div", { cls: "ledger-item" }, [
+        h("div", { cls: "ledger-value" }, [OD.value(p.value, p.fmt, ctx)]),
+        h("div", { cls: "ledger-label", text: p.label }),
+        p.detail ? h("div", { cls: "ledger-detail", text: p.detail }) : null
+      ]);
+    });
+    return [h("p", { cls: "statement", text: s.statement }), items.length ? h("div", { cls: "ledger" }, items) : null];
+  };
+
+  R.facts = function (s, ctx) {
+    var groups = s.groups || [];
+    return h("div", { cls: "columns c" + Math.min(Math.max(groups.length, 2), 3) },
+      groups.map(function (g) { return register(g, ctx); }));
+  };
+
+  R.table = function (s, ctx) {
+    var cols = s.columns || [], flagged = (s.rows || []).some(function (r) { return r.flag; });
+    var head = cols.map(function (c) { return h("th", { cls: c.align === "right" || isNum(c.fmt) ? "r" : null, text: c.label }); });
+    if (flagged) head.push(h("th", { text: s.flag_label || "Flag" }));
+    var body = (s.rows || []).map(function (r) {
+      var tds = cols.map(function (c) {
+        return h("td", { cls: isNum(c.fmt) || c.align === "right" ? "r" : null }, [cellOrLink(r.cells[c.key], c, ctx)]);
+      });
+      if (flagged) tds.push(h("td", { cls: "flag-cell", text: r.flag || "" }));
+      return h("tr", { cls: [r.highlight ? "hl" : "", r.flag ? "flagged" : ""].join(" ").trim() || null }, tds);
+    });
+    var foot = s.summary ? h("tfoot", {}, [h("tr", {}, cols.map(function (c) {
+      var v = s.summary[c.key];
+      return h("td", { cls: isNum(c.fmt) ? "r" : null }, [v === undefined ? "" : OD.value(v, c.fmt, ctx)]);
+    }).concat(flagged ? [h("td")] : []))]) : null;
+    return h("table", { cls: "tbl" + ((s.rows || []).length > 10 ? " dense" : "") },
+      [h("thead", {}, [h("tr", {}, head)]), h("tbody", {}, body), foot]);
+  };
+
+  function isNum(fmt) { return fmt && fmt !== "text" && fmt !== "date"; }
+  function cellOrLink(raw, col, ctx) {
+    var node = OD.value(raw, col.fmt, ctx);
+    var url = raw && typeof raw === "object" ? raw.url : null;
+    return url ? h("a", { href: url, target: "_blank", rel: "noopener" }, [node]) : node;
+  }
+
+  R.price_position = function (s) {
+    var meta = [];
+    if (typeof s.sample_n === "number") {
+      meta.push(s.sample_n + " " + OD.t("salesShown") +
+        (typeof s.total_matching === "number" ? ", " + s.total_matching + " " + OD.t("matching") : ""));
+    }
+    if (s.scope) meta.push(s.scope);
+    return [OD.numberLine(s), meta.length ? h("p", { cls: "sheet-note", text: meta.join(". ") + "." }) : null];
+  };
+
+  R.appraisal_history = function (s) {
+    return [legend([[OD.t("land"), "--ink-3"], [OD.t("impr"), "--accent"]]), OD.stackedBars(s.years || [])];
+  };
+
+  R.trend = function (s) {
+    return [s.unit_label ? h("p", { cls: "sheet-note", text: s.unit_label }) : null, OD.lineChart(s)];
+  };
+
+  R.comparison = function (s, ctx) {
+    var areas = s.areas || [];
+    var head = [h("th", { text: s.metric_label || "" })].concat(areas.map(function (a) { return h("th", { cls: "r", text: a }); }));
+    var rows = (s.metrics || []).map(function (m) {
+      var vals = m.values.map(function (v) { return OD.cell(v, m.fmt).v; });
+      var complete = vals.every(function (v) { return typeof v === "number"; });
+      var best = m.better && complete ? (m.better === "lower" ? Math.min : Math.max).apply(null, vals) : null;
+      var label = h("td", {}, [m.label, m.period ? h("div", { cls: "tb-label", text: m.period }) : null]);
+      return h("tr", {}, [label].concat(m.values.map(function (v, i) {
+        return h("td", { cls: "r" + (best !== null && vals[i] === best ? " better" : "") }, [OD.value(v, m.fmt, ctx)]);
+      })));
+    });
+    return h("table", { cls: "tbl" }, [h("thead", {}, [h("tr", {}, head)]), h("tbody", {}, rows)]);
+  };
+
+  R.gaps = function (s) {
+    return h("div", { cls: "gap-list" }, (s.items || []).map(function (g) {
+      return h("div", { cls: "gap-item" }, [h("div", { cls: "gap-what", text: g.what }), h("div", { cls: "gap-why", text: g.why })]);
+    }));
+  };
+
+  R.text = function (s) {
+    var paras = h("div", {}, (s.paragraphs || []).map(function (p) { return h("p", { text: p }); }));
+    return h("div", { cls: "prose" }, [paras, s.aside ? h("div", { cls: "aside", text: s.aside }) : null]);
+  };
+
+  R.sources = function (s, ctx) {
+    var rep = ctx.report, m = rep.meta;
+    var srcs = (rep.sources || []).map(function (src) {
+      var bits = [src.publisher, src.license_status ? OD.t("license") + ": " + src.license_status : null,
+        src.as_of ? OD.t("retrieved") + ": " + OD.fmtDate(src.as_of) : null].filter(Boolean);
+      return h("div", { cls: "src-item" }, [h("a", { href: src.landing_url, target: "_blank", rel: "noopener" }, [h("b", { text: src.name })]),
+        h("div", { cls: "meta", text: bits.join("; ") })]);
+    });
+    var links = (m.links || []).map(function (l) {
+      return h("div", { cls: "src-item" }, [h("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label })]);
+    });
+    var left = h("div", {}, srcs.concat(links.length ? [h("div", { cls: "register-heading", style: "margin-top:28px", text: OD.t("verify") })].concat(links) : []));
+    var ids = ctx.allLineage.filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var right = h("div", {}, [
+      h("div", { cls: "register-heading", text: OD.t("caveats") }),
+      h("ul", { cls: "caveat-list" }, (m.caveats || []).map(function (c) { return h("li", { text: c }); })),
+      ids.length ? h("div", { cls: "register-heading", style: "margin-top:24px", text: OD.t("lineage") }) : null,
+      ids.length ? h("p", { cls: "lineage num", text: ids.join("  ") }) : null
+    ]);
+    return h("div", { cls: "src-grid" }, [left, right]);
+  };
+
+  OD.renderers = R;
+})(window.OD = window.OD || {});
+
+/* deck-core.js: reads the embedded report JSON, builds sheets, scaling, navigation, reading view. */
+(function (OD) {
+  "use strict";
+  var h = OD.h;
+
+  function sourceNames(report, ids) {
+    var by = {};
+    (report.sources || []).forEach(function (s) { by[s.id] = s.short_name || s.publisher || s.name; });
+    var names = (ids || []).map(function (id) { return by[id] || id; });
+    return names.filter(function (n, i) { return names.indexOf(n) === i; }).join("; ");
+  }
+
+  function titleBlock(report, slide, i, n) {
+    var m = report.meta;
+    function cell(label, value, cls) {
+      return h("div", { cls: "tb-cell" }, [h("div", { cls: "tb-label", text: label }), h("div", { cls: "tb-value " + (cls || ""), text: value, title: value })]);
+    }
+    var srcIds = slide.type === "sources" || slide.type === "cover" ? (report.sources || []).map(function (s) { return s.id; }) : slide.sources;
+    return h("div", { cls: "titleblock" }, [
+      h("div", { cls: "tb-cell" }, [h("div", { cls: "tb-mark", text: "OpenDeed" })]),
+      cell(OD.t("subject"), m.subject_ref || m.title),
+      cell(OD.t("asOf"), OD.fmtDate(m.as_of), "num"),
+      cell(OD.t("source"), sourceNames(report, srcIds) || "\u2014"),
+      cell(OD.t("sheet"), (i + 1) + " " + OD.t("of") + " " + n, "num")
+    ]);
+  }
+
+  function buildSheet(report, slide, i, n, allLineage) {
+    var notes = [];
+    var ctx = { report: report, lineage: [], allLineage: allLineage,
+      footnote: function (reason) { var k = notes.indexOf(reason); if (k < 0) { notes.push(reason); k = notes.length - 1; } return k + 1; } };
+    var render = OD.renderers[slide.type];
+    var body = render ? render(slide, ctx) : h("p", { text: "Unknown slide type: " + slide.type });
+    var sheet = h("section", { cls: "sheet", "data-slide-id": slide.id, "aria-label": slide.title || report.meta.title });
+    if (report.meta.is_demo) sheet.appendChild(h("div", { cls: "demo-band", text: OD.t("demo") }));
+    if (slide.type === "cover") {
+      sheet.appendChild(body);
+    } else {
+      sheet.appendChild(h("header", { cls: "sheet-head" }, [h("h2", { cls: "sheet-title", text: slide.title || OD.t("sources") })]));
+      var wrap = h("div", { cls: "sheet-body" }, [].concat(body));
+      notes.forEach(function (r, k) { wrap.appendChild(h("p", { cls: "sheet-note", text: (k + 1) + ". " + OD.t("na") + ": " + r })); });
+      if (slide.note) wrap.appendChild(h("p", { cls: "sheet-note" + (slide.note_kind === "warning" ? " warn" : ""), text: slide.note }));
+      sheet.appendChild(wrap);
+    }
+    sheet.appendChild(titleBlock(report, slide, i, n));
+    Array.prototype.push.apply(allLineage, ctx.lineage);
+    return h("div", { cls: "frame" }, [sheet]);
+  }
+
+  function init() {
+    var node = document.getElementById("opendeed-report");
+    var report = JSON.parse(node.textContent);
+    var m = report.meta || {};
+    OD.lang = m.lang === "zh" ? "zh" : "en";
+    document.documentElement.lang = OD.lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.setAttribute("data-theme", m.theme || "plat");
+    document.title = m.title + (m.subtitle ? " \u2014 " + m.subtitle : "");
+
+    var slides = (report.slides || []).filter(function (s) { return s.type !== "sources"; });
+    slides.push({ id: "sources", type: "sources", title: OD.t("sources") });
+    var deck = document.getElementById("deck"), lineage = [], n = slides.length;
+    var frames = slides.map(function (s, i) { return buildSheet(report, s, i, n, lineage); });
+    frames.forEach(function (f) { deck.appendChild(f); });
+
+    var cur = 0;
+    function go(i) {
+      cur = Math.max(0, Math.min(n - 1, i));
+      frames.forEach(function (f, k) { f.classList.toggle("active", k === cur); });
+      counter.textContent = (cur + 1) + " / " + n;
+      if (history.replaceState) history.replaceState(null, "", "#" + (cur + 1));
+    }
+    function reading() { return document.body.classList.contains("mode-scroll"); }
+    function fit() {
+      var s = reading() ? window.innerWidth / 1920 : Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      document.documentElement.style.setProperty("--s", s);
+    }
+    function setReading(on) {
+      document.body.classList.toggle("mode-scroll", on);
+      toggle.textContent = on ? OD.t("present") : OD.t("read");
+      fit();
+      if (on) frames[cur].scrollIntoView(); else go(cur);
+    }
+
+    var counter = h("span", { cls: "num" });
+    var toggle = h("button", { type: "button" });
+    var prev = h("button", { type: "button", "aria-label": OD.t("prev"), text: "\u2039" });
+    var next = h("button", { type: "button", "aria-label": OD.t("next"), text: "\u203a" });
+    prev.onclick = function () { go(cur - 1); };
+    next.onclick = function () { go(cur + 1); };
+    toggle.onclick = function () { setReading(!reading()); };
+    document.body.appendChild(h("nav", { cls: "nav" }, [toggle, prev, counter, next]));
+
+    document.addEventListener("keydown", function (e) {
+      if (reading() || e.metaKey || e.ctrlKey || e.altKey) return;
+      var k = e.key;
+      if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+      else if (k === "Home") go(0);
+      else if (k === "End") go(n - 1);
+    });
+    var x0 = null;
+    deck.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    deck.addEventListener("touchend", function (e) {
+      if (x0 === null || reading()) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    });
+    window.addEventListener("resize", fit);
+
+    var start = parseInt((location.hash || "").slice(1), 10);
+    go(isNaN(start) ? 0 : start - 1);
+    var params = new URLSearchParams(location.search);
+    setReading(params.get("view") === "read" || (params.get("view") !== "sheet" && window.innerWidth < window.innerHeight));
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})(window.OD = window.OD || {});
+
+</script>
+</body>
+</html>
