@@ -69,11 +69,7 @@ npx skills add SankaiAI/opendeed-real-estate-skills
 
 > End-to-end walkthrough: `opendeed-property-due-diligence` → `opendeed-report-artifact` (16:9 plat-sheet deck) → `opendeed-wechat-share` (auto-exported PDF + HTML previewed right inside mobile WeChat).
 
-<a href="./assets/wechat-share-demo.mp4">
-  <img src="./assets/wechat-share-demo-poster.jpg" width="260" alt="OpenDeed report PDF & HTML delivered to WeChat ClawBot demo" />
-</a>
-
-- [Watch demo video (`wechat-share-demo.mp4`, 61s, 2.8 MB)](./assets/wechat-share-demo.mp4)
+https://github.com/user-attachments/assets/c5d05664-54c8-4b7f-8b86-1eaa7f268953
 
 ## Data Integrity, Licensing & Privacy
 
