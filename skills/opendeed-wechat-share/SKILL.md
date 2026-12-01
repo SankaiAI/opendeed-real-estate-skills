@@ -1,6 +1,6 @@
 ---
 name: opendeed-wechat-share
-description: Send an OpenDeed real estate research report (auto-exported 16:9 PDF + self-contained HTML + concise summary) directly to the user's dedicated WeChat ClawBot chat window via the official WeChat iLink Bot API. Use whenever the user asks to send, push, or share an OpenDeed report to WeChat ("发到微信", "推送到微信", "微信发给我", "share to WeChat", "send report to WeChat").
+description: Send an OpenDeed real estate research report (auto-exported 16:9 PDF + self-contained HTML + concise summary) directly to the user's dedicated WeChat ClawBot chat window via the official WeChat iLink Bot API, and optionally run a two-way bridge so the user can operate local Claude Code / Codex from WeChat. Use whenever the user asks to send/push a report to WeChat ("发到微信", "推送到微信", "share to WeChat"), or asks how to chat with local AI from WeChat / fix "Unable to connect to OpenClaw" ("微信双向对话", "在微信里操作").
 ---
 
 # OpenDeed WeChat Report Delivery
@@ -74,21 +74,21 @@ node "<SKILL_ROOT>/scripts/wechat-send.mjs" \
 - `--auto-pdf` automatically converts `<slug>.html` into a 16:9 one-sheet-per-page `<slug>.pdf` using local headless Chrome/Edge (`export-pdf.mjs`) and sends **both** the PDF and the HTML file.
 - If the user already exported a custom PDF, pass `--pdf "reports/<slug>.pdf"` instead of `--auto-pdf`.
 - If `wechat-send.mjs` returns `"status": "needs_rebind"`, WeChat's `context_token` has expired: run `wechat-auth.mjs bind --json`, ask the user to send one message in their WeChat ClawBot chat, and retry `wechat-send.mjs`.
+- **Post-delivery handoff (1 sentence):** After a one-shot send succeeds, remind the user that one-shot delivery exits immediately (so WeChat displays offline/`Unable to connect to OpenClaw` when idle), and that they can ask to start the two-way WeChat bridge if they want to reply or send new research requests directly from phone WeChat.
 
-## Optional: Two-Way Chat Mode (Keep WeChat Online)
+## Step 5 (Optional): Two-Way Chat Mode (Operate Local AI from WeChat)
 
-`wechat-send.mjs` is one-shot (it exits after delivery, so WeChat displays `Unable to connect to OpenClaw` when idle). To chat directly with your local AI from phone WeChat—and keep the ClawBot status online—start the zero-dependency bridge daemon in your project folder:
+When the user asks to chat with Claude Code / Codex directly from WeChat, or asks why WeChat shows `Unable to connect to OpenClaw`:
 
-```bash
-# Forward WeChat messages to local Claude Code (inherits OpenDeed MCP + Skills)
-node "<SKILL_ROOT>/scripts/wechat-bridge.mjs" --agent claude --cwd "<project-dir>"
-
-# Or forward to OpenAI Codex CLI
-node "<SKILL_ROOT>/scripts/wechat-bridge.mjs" --agent codex --cwd "<project-dir>"
-```
-
-- Only accepts messages from the bound owner (`to_user_id`), persists fresh `context_token` on every message, and remembers multi-turn context (`--continue` / `resume --last`).
-- Built-in WeChat commands: `/status` (check workspace & agent), `/new` (start a fresh conversation).
+1. Read [references/wechat-chat-guide.md](references/wechat-chat-guide.md).
+2. Confirm Tier 2 (`ready`) via `wechat-auth.mjs check --json`.
+3. Give the user the exact launch command (or start it as a background terminal process if requested):
+   ```bash
+   node "<SKILL_ROOT>/scripts/wechat-bridge.mjs" --agent claude --cwd "<project-dir>" -- --permission-mode acceptEdits
+   # Or for Codex CLI:
+   node "<SKILL_ROOT>/scripts/wechat-bridge.mjs" --agent codex --cwd "<project-dir>"
+   ```
+4. Tell the user the key WeChat commands: send text or **voice** messages directly, `/status` to check health/workspace, `/new` to reset the conversation, and `Ctrl+C` in the terminal to disconnect.
 
 ## Safety & Privacy Guardrails
 
@@ -108,4 +108,5 @@ node "<SKILL_ROOT>/scripts/wechat-bridge.mjs" --agent codex --cwd "<project-dir>
 | `scripts/ilink-api.mjs` | Official WeChat iLink Bot HTTP API + AES-128-ECB CDN upload |
 | `scripts/store.mjs` | Local credential store (`~/.config/opendeed-wechat/account.json`) |
 | `references/auth-setup.md` | First-time WeChat ClawBot authorization walkthrough |
+| `references/wechat-chat-guide.md` | How to operate local Claude Code / Codex from phone WeChat (commands, voice, permissions) |
 | `references/troubleshooting.md` | Common errors (`needs_rebind`, browser detection, QR expiry) |
