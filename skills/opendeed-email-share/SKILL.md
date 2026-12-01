@@ -54,7 +54,7 @@ Follow [references/auth-setup.md](references/auth-setup.md) and pick the lowest-
 ```bash
 python "<SKILL_ROOT>/scripts/email_send.py" \
   --to "<recipient@example.com>" \
-  --subject "OpenDeed Due Diligence: 4282 131st Pl SE, Bellevue (PIN 1524059007)" \
+  --subject "OpenDeed Due Diligence: <property-address> (PIN <10-digit-PIN>)" \
   --html "reports/<slug>.html" \
   --auto-pdf \
   --summary "<concise plain-language summary with verification links>" \

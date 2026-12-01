@@ -59,7 +59,7 @@ npx skills add SankaiAI/opendeed-real-estate-skills
 
 ## Try Asking Your AI
 
-- *"Audit `https://www.zillow.com/homes/10207-NE-60th-St-Kirkland-WA-98033_rb/`, pull recent same-type comps in the same ZIP, and check local public school math & reading proficiency."*
+- *"Audit `<paste-any-King-County-Zillow-or-Redfin-URL>`, pull recent same-type comps in the same ZIP, and check local public school math & reading proficiency."*
 - *"Find the 10 most recent Condo closed sales in Bellevue `98004`, compute median sale price, and compare Bellevue vs. Seattle on FHFA HPI and WA OSPI school proficiency."*
 - *"Turn this due-diligence audit into a shareable HTML report deck I can open as a Claude artifact or export to PDF."*
 - *"Send this OpenDeed report to my WeChat as both a 16:9 PDF and HTML file."*

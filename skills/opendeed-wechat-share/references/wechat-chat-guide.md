@@ -32,7 +32,7 @@ Open your **WeixinClawBot** chat window and send text, quoted replies, or **voic
 - **Audit a listing on the go:** Paste a Zillow or Redfin URL and say *"Audit this home, pull same-type comps, and send me the PDF + HTML report."*
 - **Follow-up in the same thread:** *"Re-run the comparison assuming an asking price of $2,800,000 and resend the PDF."* (Multi-turn context is preserved automatically via `--continue` / `resume --last`.)
 - **Market comparison:** *"Compare Bellevue vs. Kirkland on schools, income, and FHFA HPI, then send the report to WeChat."*
-- **Resend a previous file:** *"Resend the Bellevue 1524059007 report PDF and HTML."*
+- **Resend a previous file:** *"Resend the Bellevue due-diligence report PDF and HTML."*
 
 ## 3. Permissions, Limits & Security
 
