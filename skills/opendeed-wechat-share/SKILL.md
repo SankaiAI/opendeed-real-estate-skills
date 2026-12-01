@@ -75,6 +75,21 @@ node "<SKILL_ROOT>/scripts/wechat-send.mjs" \
 - If the user already exported a custom PDF, pass `--pdf "reports/<slug>.pdf"` instead of `--auto-pdf`.
 - If `wechat-send.mjs` returns `"status": "needs_rebind"`, WeChat's `context_token` has expired: run `wechat-auth.mjs bind --json`, ask the user to send one message in their WeChat ClawBot chat, and retry `wechat-send.mjs`.
 
+## Optional: Two-Way Chat Mode (Keep WeChat Online)
+
+`wechat-send.mjs` is one-shot (it exits after delivery, so WeChat displays `Unable to connect to OpenClaw` when idle). To chat directly with your local AI from phone WeChat—and keep the ClawBot status online—start the zero-dependency bridge daemon in your project folder:
+
+```bash
+# Forward WeChat messages to local Claude Code (inherits OpenDeed MCP + Skills)
+node "<SKILL_ROOT>/scripts/wechat-bridge.mjs" --agent claude --cwd "<project-dir>"
+
+# Or forward to OpenAI Codex CLI
+node "<SKILL_ROOT>/scripts/wechat-bridge.mjs" --agent codex --cwd "<project-dir>"
+```
+
+- Only accepts messages from the bound owner (`to_user_id`), persists fresh `context_token` on every message, and remembers multi-turn context (`--continue` / `resume --last`).
+- Built-in WeChat commands: `/status` (check workspace & agent), `/new` (start a fresh conversation).
+
 ## Safety & Privacy Guardrails
 
 - **Dedicated personal chat only**: This skill delivers exclusively to the user's own bound ClawBot chat window—never scrapes contacts, never broadcasts to arbitrary groups.
@@ -88,6 +103,8 @@ node "<SKILL_ROOT>/scripts/wechat-send.mjs" \
 | `scripts/wechat-auth.mjs` | Preflight `check`, QR `login`, chat `bind`, and `logout` |
 | `scripts/export-pdf.mjs` | Zero-dependency headless Chrome/Edge HTML → 16:9 PDF exporter |
 | `scripts/wechat-send.mjs` | Uploads encrypted PDF/HTML to WeChat CDN and sends summary + files |
+| `scripts/wechat-bridge.mjs` | Optional two-way long-poll daemon forwarding WeChat messages to local Claude Code / Codex |
+| `scripts/agent-runner.mjs` | Subprocess runner for `claude -p` / `codex exec` + message chunking |
 | `scripts/ilink-api.mjs` | Official WeChat iLink Bot HTTP API + AES-128-ECB CDN upload |
 | `scripts/store.mjs` | Local credential store (`~/.config/opendeed-wechat/account.json`) |
 | `references/auth-setup.md` | First-time WeChat ClawBot authorization walkthrough |

@@ -19,6 +19,8 @@ import {
   uploadFileAttachment,
 } from "../scripts/ilink-api.mjs";
 import { inspectStatus, loadAccount, saveAccount } from "../scripts/store.mjs";
+import { buildAgentCommand, chunkText } from "../scripts/agent-runner.mjs";
+import { extractInboundText, handleInboundMessage } from "../scripts/wechat-bridge.mjs";
 import { sendReport } from "../scripts/wechat-send.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -146,4 +148,50 @@ test("sendReport returns needs_rebind when iLink rejects expired context_token",
     if (prev === undefined) delete process.env.OPENDEED_WECHAT_CONFIG;
     else process.env.OPENDEED_WECHAT_CONFIG = prev;
   }
+});
+
+test("bridge extracts text/voice, chunks replies, enforces owner lock, and persists session", async () => {
+  assert.equal(extractInboundText({ item_list: [{ type: 1, text_item: { text: "hello" }, ref_msg: { title: "prev" } }] }), "[Quote: prev]\nhello");
+  assert.equal(extractInboundText({ item_list: [{ type: 3, voice_item: { text: "voice note" } }] }), "voice note");
+  assert.equal(chunkText("a".repeat(7100), 3500).length, 3);
+  assert.ok(buildAgentCommand({ agent: "claude", prompt: "hi", hasSession: true }).args.includes("--continue"));
+  assert.deepEqual(buildAgentCommand({ agent: "codex", prompt: "hi", hasSession: true }).args.slice(0, 3), ["exec", "resume", "--last"]);
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "od-br-"));
+  const cfg = path.join(tmp, "account.json");
+  const acc = { bot_token: "tok", base_url: "https://ilinkai.weixin.qq.com", to_user_id: "owner_1", context_token: "ctx_0" };
+  saveAccount(acc, cfg);
+  const sent = [];
+  const fakeFetch = async (_u, init) => {
+    sent.push(JSON.parse(init.body).msg.item_list[0].text_item.text);
+    return new Response(JSON.stringify({ ret: 0, message_id: "m1" }), { status: 200 });
+  };
+  const state = { configPath: cfg, hasSession: false };
+  const opts = { agent: "claude", cwd: tmp, ack: false, timeoutSec: 30, extraArgs: [] };
+
+  // Non-owner message must be ignored
+  const ignored = await handleInboundMessage({
+    acc, state, opts, fetchImpl: fakeFetch,
+    msg: { message_type: 1, from_user_id: "stranger_2", context_token: "ctx_x", item_list: [{ type: 1, text_item: { text: "hi" } }] },
+  });
+  assert.equal(ignored, false);
+  assert.equal(sent.length, 0);
+
+  // Owner message runs agent, updates context_token, sets hasSession = true
+  const ok = await handleInboundMessage({
+    acc, state, opts, fetchImpl: fakeFetch,
+    runTurn: async ({ prompt, hasSession }) => `reply:${prompt}:${hasSession}`,
+    msg: { message_type: 1, from_user_id: "owner_1", context_token: "ctx_new", item_list: [{ type: 1, text_item: { text: "resend" } }] },
+  });
+  assert.equal(ok, true);
+  assert.equal(state.hasSession, true);
+  assert.equal(loadAccount(cfg, tmp).context_token, "ctx_new");
+  assert.deepEqual(sent, ["reply:resend:false"]);
+
+  // /new resets session without calling agent
+  await handleInboundMessage({
+    acc, state, opts, fetchImpl: fakeFetch,
+    msg: { message_type: 1, from_user_id: "owner_1", context_token: "ctx_new2", item_list: [{ type: 1, text_item: { text: "/new" } }] },
+  });
+  assert.equal(state.hasSession, false);
 });
