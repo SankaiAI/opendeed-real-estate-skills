@@ -1,7 +1,35 @@
-/* deck-core.js: reads the embedded report JSON, builds sheets, scaling, navigation, reading view. */
+/* deck-core.js: reads embedded report JSON, builds sheets, scaling, navigation, theme switcher, reading view. */
 (function (OD) {
   "use strict";
   var h = OD.h;
+
+  var DEFAULT_THEME_BY_KIND = {
+    property_due_diligence: "knight-wealth",
+    market_comparison: "cbre-research",
+    comps_screen: "ft-broadsheet",
+    custom: "knight-wealth"
+  };
+
+  var THEME_OPTIONS = [
+    ["knight-wealth", "Knight Frank"],
+    ["savills-arch", "Savills Arch"],
+    ["cbre-research", "CBRE Research"],
+    ["ft-broadsheet", "FT Broadsheet"],
+    ["obsidian-exec", "Obsidian Dark"]
+  ];
+
+  var EYEBROW = {
+    finding: { en: "EXECUTIVE VERDICT", zh: "核心结论" },
+    price_position: { en: "VALUATION POSITIONING", zh: "价位定位分析" },
+    appraisal_history: { en: "ASSESSED VALUE HISTORY", zh: "官方评估演变" },
+    table: { en: "VERIFIED LEDGER", zh: "公开记录台账" },
+    facts: { en: "NEIGHBORHOOD CONTEXT", zh: "片区基本面" },
+    comparison: { en: "SIDE-BY-SIDE COMPARISON", zh: "多区域横向对比" },
+    trend: { en: "HISTORICAL TRAJECTORY", zh: "长期趋势追踪" },
+    gaps: { en: "SCOPE & VERIFICATION GAPS", zh: "尽调边界与核查盲区" },
+    text: { en: "ANALYTICAL MEMO", zh: "专题分析备忘" },
+    sources: { en: "PROVENANCE & LINEAGE", zh: "数据溯源与免责说明" }
+  };
 
   function sourceNames(report, ids) {
     var by = {};
@@ -31,11 +59,19 @@
       footnote: function (reason) { var k = notes.indexOf(reason); if (k < 0) { notes.push(reason); k = notes.length - 1; } return k + 1; } };
     var render = OD.renderers[slide.type];
     var body = render ? render(slide, ctx) : h("p", { text: "Unknown slide type: " + slide.type });
-    var sheet = h("section", { cls: "sheet", "data-slide-id": slide.id, "aria-label": slide.title || report.meta.title });
+    var isFullDark = slide.type === "cover" || slide.type === "section";
+    var cls = "sheet" + (slide.type === "cover" ? " sheet-cover" : slide.type === "section" ? " sheet-section" : "");
+    var sheet = h("section", { cls: cls, "data-slide-id": slide.id, "aria-label": slide.title || report.meta.title });
     if (report.meta.is_demo) sheet.appendChild(h("div", { cls: "demo-band", text: OD.t("demo") }));
-    if (slide.type === "cover") {
-      sheet.appendChild(body);
+    if (isFullDark) {
+      [].concat(body).forEach(function (el) { if (el) sheet.appendChild(el); });
     } else {
+      var eb = EYEBROW[slide.type];
+      var ebLabel = eb ? (OD.lang === "zh" ? eb.zh : eb.en) : slide.type.toUpperCase();
+      sheet.appendChild(h("div", { cls: "sheet-eyebrow" }, [
+        h("span", { text: ebLabel }),
+        h("span", { cls: "sec-ref", text: (report.meta.subject_ref || report.meta.title) })
+      ]));
       sheet.appendChild(h("header", { cls: "sheet-head" }, [h("h2", { cls: "sheet-title", text: slide.title || OD.t("sources") })]));
       var wrap = h("div", { cls: "sheet-body" }, [].concat(body));
       notes.forEach(function (r, k) { wrap.appendChild(h("p", { cls: "sheet-note", text: (k + 1) + ". " + OD.t("na") + ": " + r })); });
@@ -53,7 +89,11 @@
     var m = report.meta || {};
     OD.lang = m.lang === "zh" ? "zh" : "en";
     document.documentElement.lang = OD.lang === "zh" ? "zh-CN" : "en";
-    document.documentElement.setAttribute("data-theme", m.theme || "plat");
+    var activeTheme = m.theme || DEFAULT_THEME_BY_KIND[m.kind] || "knight-wealth";
+    if (activeTheme === "plat") activeTheme = "knight-wealth";
+    if (activeTheme === "diazo") activeTheme = "cbre-research";
+    if (activeTheme === "projector") activeTheme = "obsidian-exec";
+    document.documentElement.setAttribute("data-theme", activeTheme);
     document.title = m.title + (m.subtitle ? " \u2014 " + m.subtitle : "");
 
     var slides = (report.slides || []).filter(function (s) { return s.type !== "sources"; });
@@ -81,6 +121,13 @@
       if (on) frames[cur].scrollIntoView(); else go(cur);
     }
 
+    var themeSel = h("select", { "aria-label": "Theme" }, THEME_OPTIONS.map(function (opt) {
+      var o = h("option", { value: opt[0], text: opt[1] });
+      if (opt[0] === activeTheme) o.selected = true;
+      return o;
+    }));
+    themeSel.onchange = function () { document.documentElement.setAttribute("data-theme", themeSel.value); };
+
     var counter = h("span", { cls: "num" });
     var toggle = h("button", { type: "button" });
     var prev = h("button", { type: "button", "aria-label": OD.t("prev"), text: "\u2039" });
@@ -88,10 +135,10 @@
     prev.onclick = function () { go(cur - 1); };
     next.onclick = function () { go(cur + 1); };
     toggle.onclick = function () { setReading(!reading()); };
-    document.body.appendChild(h("nav", { cls: "nav" }, [toggle, prev, counter, next]));
+    document.body.appendChild(h("nav", { cls: "nav" }, [themeSel, toggle, prev, counter, next]));
 
     document.addEventListener("keydown", function (e) {
-      if (reading() || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (reading() || e.metaKey || e.ctrlKey || e.altKey || e.target.tagName === "SELECT") return;
       var k = e.key;
       if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
       else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }

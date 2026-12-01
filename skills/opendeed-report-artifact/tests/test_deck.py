@@ -85,6 +85,19 @@ class DeckTests(unittest.TestCase):
         self.assertNotIn("</script><script>alert(1)", out)
         self.assertIn("\\u003c/script>", out)
 
+    def test_institutional_themes_and_kind_defaults(self) -> None:
+        for theme in ("knight-wealth", "savills-arch", "cbre-research", "ft-broadsheet", "obsidian-exec"):
+            rep = copy.deepcopy(load_example())
+            rep["meta"]["theme"] = theme
+            errors, warnings = build_deck.check(rep)
+            self.assertEqual(errors, [])
+            self.assertEqual(warnings, [])
+            html_out = build_deck.assemble(rep)
+            self.assertIn(f'data-theme="{theme}"', html_out)
+        self.assertEqual(build_deck.resolve_theme({"kind": "property_due_diligence"}), "knight-wealth")
+        self.assertEqual(build_deck.resolve_theme({"kind": "market_comparison"}), "cbre-research")
+        self.assertEqual(build_deck.resolve_theme({"kind": "comps_screen"}), "ft-broadsheet")
+
     def test_cli_builds_self_contained_html(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "deck.html"

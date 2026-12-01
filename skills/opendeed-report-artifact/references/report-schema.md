@@ -13,7 +13,7 @@
     "subtitle": "Optional one-line context",
     "subject_ref": "PIN 1524059007",
     "as_of": "2026-11-30",
-    "theme": "plat | diazo | projector",
+    "theme": "knight-wealth | savills-arch | cbre-research | ft-broadsheet | obsidian-exec",
     "lang": "en | zh",
     "is_demo": false,
     "links": [{ "label": "OpenDeed parcel page", "url": "https://opendeed.org/property/..." }],
@@ -59,6 +59,7 @@ Every slide needs a unique lowercase slug `id`. Every slide except `cover` needs
 | Type | Use for | Required / key fields |
 |---|---|---|
 | `cover` | Sheet 1 | `summary` (2–3 sentences), optional `coordinates`, `facts: [{label, value, fmt?}]` |
+| `section` | Optional dark chapter divider | `title`, optional `num` (e.g. `"02"`), optional `subtitle` |
 | `finding` | Executive conclusion | `statement` (1–2 sentences, ≤ 160 chars), `points: [{value, fmt?, label, detail?}]` (2–4 items) |
 | `facts` | Grouped metrics (e.g. area snapshot) | `groups: [{heading, rows: [{label, period?, value, fmt?}]}]` (2–3 columns) |
 | `table` | Deed ledger, comps list, screening results | `columns: [{key, label, fmt?, align?}]`, `rows: [{cells: {key: val}, highlight?, flag?}]`, optional `flag_label`, `summary: {key: val}` |

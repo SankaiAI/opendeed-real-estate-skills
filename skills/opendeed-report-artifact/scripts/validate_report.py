@@ -10,11 +10,21 @@ from typing import Any
 
 SCHEMA = "opendeed.report/v1"
 KINDS = {"property_due_diligence", "market_comparison", "comps_screen", "custom"}
-THEMES = {"plat", "diazo", "projector"}
+THEMES = {
+    "knight-wealth",
+    "savills-arch",
+    "cbre-research",
+    "ft-broadsheet",
+    "obsidian-exec",
+    # Legacy aliases kept for backward compatibility
+    "plat",
+    "diazo",
+    "projector",
+}
 LANGS = {"en", "zh"}
 FORMATS = {"usd", "usd_compact", "usd_sqft", "pct", "pct_change", "pp", "int", "dec1",
            "ratio", "index", "year", "date", "text"}
-TYPES = {"cover", "finding", "facts", "table", "price_position", "appraisal_history",
+TYPES = {"cover", "section", "finding", "facts", "table", "price_position", "appraisal_history",
          "trend", "comparison", "gaps", "text", "sources"}
 DATA_TYPES = {"finding", "facts", "table", "price_position", "appraisal_history", "trend", "comparison"}
 MONEY = {"usd", "usd_compact", "usd_sqft"}

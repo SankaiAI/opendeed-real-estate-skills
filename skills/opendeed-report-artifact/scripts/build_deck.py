@@ -36,14 +36,27 @@ def embed_json(report: dict) -> str:
     return json.dumps(report, ensure_ascii=False, indent=1).replace("<", "\\u003c")
 
 
+DEFAULT_THEME_BY_KIND = {
+    "property_due_diligence": "knight-wealth",
+    "market_comparison": "cbre-research",
+    "comps_screen": "ft-broadsheet",
+    "custom": "knight-wealth",
+}
+
+
+def resolve_theme(meta: dict) -> str:
+    return meta.get("theme") or DEFAULT_THEME_BY_KIND.get(meta.get("kind", ""), "knight-wealth")
+
+
 def assemble(report: dict) -> str:
     shell = (ASSETS / "shell.html").read_text(encoding="utf-8")
     css = (ASSETS / "deck.css").read_text(encoding="utf-8")
     js = "\n".join((ASSETS / name).read_text(encoding="utf-8") for name in JS_ORDER)
     meta = report["meta"]
     title = meta["title"] + (" \u2014 " + meta["subtitle"] if meta.get("subtitle") else "")
+    theme = resolve_theme(meta)
     out = shell.replace("{{TITLE}}", html.escape(title))
-    out = out.replace('data-theme="plat"', f'data-theme="{html.escape(meta.get("theme", "plat"))}"')
+    out = out.replace('data-theme="plat"', f'data-theme="{html.escape(theme)}"')
     out = out.replace('lang="en"', 'lang="zh-CN"' if meta.get("lang") == "zh" else 'lang="en"')
     out = out.replace("{{CSS}}", css).replace("{{JS}}", js)
     return out.replace("{{REPORT_JSON}}", embed_json(report))  # data last: never re-scanned

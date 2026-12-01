@@ -22,7 +22,7 @@ The deck is **data-driven**. You write a `report.json` (numbers, sources, and th
 |---|---|
 | Who will read it? (the buyer, a partner or family, a client) | The buyer, reading alone |
 | Language: English or Chinese (`en` / `zh`) | The language of the conversation |
-| Theme: `plat` (paper), `diazo` (white and blue ink), `projector` (dark, for screen sharing) | `plat` |
+| Theme: `knight-wealth` (private wealth green & ivory), `savills-arch` (architectural charcoal & stone), `cbre-research` (institutional forest & crisp gray), `ft-broadsheet` (warm financial broadsheet), `obsidian-exec` (dark executive briefing) | Auto-selected by report type (`property_due_diligence` → `knight-wealth`, `market_comparison` → `cbre-research`, `comps_screen` → `ft-broadsheet`) |
 | Any asking price or offer to place on the chart? | None |
 
 Ask in one short message, or skip when the conversation already answers it.
@@ -62,7 +62,7 @@ Give the user the file path and the sharing options in [references/sharing.md](r
 
 ## Design stance
 
-The look is a **plat sheet**: the drawing sheets a county recorder files for a survey or subdivision. Every sheet has a title block along the bottom (subject parcel, data date, source, sheet number), a finding as the title, and one piece of evidence. Color carries meaning only: the accent marks the subject property, red marks flagged transfers and warnings, everything else is ink on paper. Read [references/design-system.md](references/design-system.md) before changing anything visual.
+The look follows **institutional real estate research publications** (Knight Frank *The Wealth Report*, Savills, CBRE, and *Financial Times* broadsheet journalism). Every deck opens with a deep atmospheric cover (subtle topographic contours + 35/65 parcel dossier), alternates dark/light rhythm via `section` dividers and high-contrast hero KPIs, and anchors every sheet with a structured provenance colophon along the bottom. Color carries meaning only: the theme accent highlights the subject property and key metrics, red/terracotta marks flagged transfers and warnings, and surfaces create quiet hierarchy without SaaS fluff. Readers can also switch among all 5 themes live in the browser toolbar. Read [references/design-system.md](references/design-system.md) before changing anything visual.
 
 - Do not add CSS, gradients, icons, emoji, cards, shadows, or animation to the generated file.
 - If the user wants their brand, change only the theme tokens in `assets/deck.css` (colors), and keep the semantic roles.
